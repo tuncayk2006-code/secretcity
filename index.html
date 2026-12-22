@@ -19,6 +19,7 @@
       --navy-muted: #4A5D6C;
       --border: #E5E0D8;
       --danger: #B42318;
+      --danger-soft: #FEE4E2;
       --warning-bg: #FEF3C7;
       --warning-text: #92400E;
       --radius-sm: 10px;
@@ -52,7 +53,7 @@
       z-index: 100;
       background: rgba(250, 248, 245, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(229, 224, 216, 0.8);
+      border-bottom: 1px solid rgba(229, 224, 216, 0.85);
     }
     .header-inner {
       display: flex;
@@ -74,8 +75,14 @@
     }
     .logo-star { color: var(--emerald); font-size: 1.35rem; }
     .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
-    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--navy-muted); transition: color 0.2s ease; cursor: pointer; }
-    .nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--navy-muted);
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--emerald); font-weight: 600; }
     .header-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
@@ -92,14 +99,16 @@
       transition: all 0.2s ease;
       white-space: nowrap;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-primary { background: var(--emerald); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--emerald-hover); transform: translateY(-1px); }
+    .btn-primary:hover:not(:disabled) { background: var(--emerald-hover); transform: translateY(-1px); }
     .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--emerald); color: var(--emerald); }
     .btn-soft { background: var(--emerald-soft); color: var(--emerald); }
-    .btn-soft:hover { background: #D6ECE6; }
-    .btn-danger-soft { background: #FEE4E2; color: var(--danger); }
-    .btn-danger-soft:hover { background: #FECDCA; }
+    .btn-soft:hover:not(:disabled) { background: #D6ECE6; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger-soft:hover:not(:disabled) { background: #FECDCA; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
     .badge-count {
       background: var(--emerald);
       color: #fff;
@@ -109,7 +118,7 @@
       border-radius: 999px;
       line-height: 1.2;
     }
-    .icon-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.1rem; }
+    .icon-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.05rem; }
 
     .mobile-menu-btn {
       display: none;
@@ -126,7 +135,13 @@
     }
     .mobile-nav { display: none; padding: 12px 0 20px; border-top: 1px solid var(--border); }
     .mobile-nav.open { display: block; }
-    .mobile-nav a { display: block; padding: 10px 0; font-weight: 500; color: var(--navy); border-bottom: 1px solid rgba(229, 224, 216, 0.5); }
+    .mobile-nav a {
+      display: block;
+      padding: 11px 0;
+      font-weight: 500;
+      color: var(--navy);
+      border-bottom: 1px solid rgba(229, 224, 216, 0.5);
+    }
     .mobile-nav-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
     /* Hero */
@@ -144,8 +159,20 @@
       box-shadow: var(--shadow-lg);
       background: #102333;
     }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.68); }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 35, 51, 0.32) 0%, rgba(16, 35, 51, 0.65) 100%); }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.68);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 35, 51, 0.34) 0%, rgba(16, 35, 51, 0.68) 100%);
+    }
     .hero-content { position: relative; z-index: 2; max-width: 720px; width: 100%; }
     .hero-eyebrow {
       display: inline-block;
@@ -159,8 +186,20 @@
       font-weight: 600;
       margin-bottom: 18px;
     }
-    .hero-title { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; color: #FFFFFF; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .hero-subtitle { font-size: 1.08rem; color: rgba(255, 255, 255, 0.92); max-width: 560px; margin: 0 auto 28px; }
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
     .search-box {
       display: flex;
       align-items: center;
@@ -172,11 +211,19 @@
       margin: 0 auto;
       gap: 8px;
     }
-    .search-input-wrap { flex: 1; display: flex; align-items: center; gap: 10px; padding-left: 16px; }
-    .search-icon { color: var(--navy-muted); font-size: 1.1rem; }
-    .search-input { width: 100%; border: none; outline: none; font-size: 1rem; color: var(--navy); background: transparent; padding: 10px 0; }
+    .search-input-wrap { flex: 1; display: flex; align-items: center; gap: 10px; padding-left: 16px; min-width: 0; }
+    .search-icon { color: var(--navy-muted); font-size: 1.1rem; flex-shrink: 0; }
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--navy);
+      background: transparent;
+      padding: 10px 0;
+    }
     .search-input::placeholder { color: #7A8B99; }
-    .search-submit { padding: 12px 24px; font-size: 0.98rem; }
+    .search-submit { padding: 12px 24px; font-size: 0.98rem; flex-shrink: 0; }
     .hero-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
     .suggestion-chip {
       background: rgba(255, 255, 255, 0.16);
@@ -193,11 +240,33 @@
     .suggestion-chip:hover { background: rgba(255, 255, 255, 0.28); }
 
     /* Search Results */
-    .results-section { display: none; padding: 20px 0 64px; }
+    .results-section { display: none; padding: 20px 0 64px; scroll-margin-top: 88px; }
     .results-section.visible { display: block; }
-    .results-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .state-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 48px 24px; text-align: center; box-shadow: var(--shadow-sm); }
-    .spinner { width: 44px; height: 44px; border: 4px solid var(--emerald-soft); border-top-color: var(--emerald); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
+    .results-topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--emerald-soft);
+      border-top-color: var(--emerald);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 16px;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .result-hero {
@@ -210,62 +279,479 @@
       box-shadow: var(--shadow-md);
       margin-bottom: 28px;
     }
-    .result-hero-media { min-height: 320px; background: var(--surface-soft); position: relative; }
+    .result-hero-media {
+      min-height: 320px;
+      max-height: 460px;
+      background: var(--surface-soft);
+      position: relative;
+      overflow: hidden;
+    }
     .result-hero-media img { width: 100%; height: 100%; object-fit: cover; }
     .photo-credit {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(16, 35, 51, 0.75);
+      max-width: calc(100% - 20px);
+      background: rgba(16, 35, 51, 0.78);
       color: #fff;
       font-size: 0.72rem;
       padding: 4px 10px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .photo-credit a { text-decoration: underline; }
-    .result-hero-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-    .lang-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--warning-bg); color: var(--warning-text); font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; width: fit-content; }
+    .result-hero-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
     .lang-badge.az { background: var(--emerald-soft); color: var(--emerald); }
-    .result-title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-    .result-summary { color: var(--navy-muted); font-size: 1rem; }
+    .lang-badge.neutral { background: var(--surface-soft); color: var(--navy-muted); }
+    .result-title { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .result-subtitle { color: var(--emerald); font-size: 0.92rem; font-weight: 600; }
+    .result-summary { color: var(--navy-muted); font-size: 0.98rem; }
     .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .result-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 4px; }
 
-    .info-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--navy-muted); padding: 9px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    /* Info Tabs & Rich Panel */
+    .info-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; scroll-margin-top: 90px; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
     .tab-btn:hover { border-color: var(--emerald); color: var(--emerald); }
     .tab-btn.active { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
-    .info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 40px; }
-    .info-panel h3 { font-size: 1.25rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .info-panel p { color: var(--navy-muted); margin-bottom: 12px; }
-    .source-link { display: inline-flex; align-items: center; gap: 6px; color: var(--emerald); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 40px;
+    }
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+    .panel-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--navy);
+    }
+    .panel-lead {
+      color: var(--navy-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .panel-prose p {
+      color: var(--navy-muted);
+      font-size: 0.97rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+    .panel-prose p:last-child { margin-bottom: 0; }
+    .panel-subhead {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 22px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-subhead:first-child { margin-top: 0; }
+    .panel-source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--navy-muted);
+    }
+    .panel-source-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* Quick Facts KPI Grid */
+    .quick-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .quick-fact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .quick-fact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quick-fact-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    /* Overview Jump Grid */
+    .overview-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .overview-jump-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .overview-jump-card:hover { border-color: var(--emerald); background: var(--emerald-soft); transform: translateY(-2px); }
+    .overview-jump-title { font-size: 0.92rem; font-weight: 700; color: var(--navy); }
+    .overview-jump-meta { font-size: 0.8rem; color: var(--emerald); font-weight: 600; }
+
+    /* Interesting Facts Cards */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .fact-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .fact-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .fact-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fact-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fact-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #8A9AA8;
+      letter-spacing: 0.04em;
+    }
+    .fact-text {
+      color: var(--navy);
+      font-size: 0.94rem;
+      line-height: 1.64;
+    }
+    .fact-deep-box {
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-top: 8px;
+    }
+    .fact-deep-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    /* Nickname / Motto highlight */
+    .nickname-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, var(--emerald-soft), #F3F8F6);
+      border: 1px solid #CBE4DC;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    /* History Timeline */
+    .timeline-list {
+      display: grid;
+      gap: 18px;
+      border-left: 3px solid var(--emerald-soft);
+      padding-left: 20px;
+      margin-left: 6px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 3px solid var(--surface);
+      left: -27px;
+      top: 22px;
+      box-shadow: 0 0 0 2px var(--emerald-soft);
+    }
+    .timeline-item h4 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .timeline-item p {
+      color: var(--navy-muted);
+      font-size: 0.95rem;
+      line-height: 1.68;
+      margin-bottom: 10px;
+    }
+    .timeline-item p:last-child { margin-bottom: 0; }
+
+    /* Culture & Cuisine Structured Blocks */
+    .rich-blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .rich-blocks-grid.single { grid-template-columns: 1fr; }
+    .rich-block-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .rich-block-card.full-span { grid-column: 1 / -1; }
+    .rich-block-card h4 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rich-block-card p {
+      color: var(--navy-muted);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      margin-bottom: 10px;
+    }
+    .rich-block-card p:last-child { margin-bottom: 0; }
+
+    .cuisine-note {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #CBE4DC;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
     .source-link:hover { text-decoration: underline; }
 
+    .gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .gallery-toggle { display: flex; flex-wrap: wrap; gap: 8px; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .sight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .sight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
     .sight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .sight-img-wrap { aspect-ratio: 4 / 3; background: var(--surface-soft); overflow: hidden; position: relative; }
     .sight-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .sight-card:hover .sight-img-wrap img { transform: scale(1.04); }
+    .sight-card-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    .mini-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.93);
+      color: var(--navy);
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .mini-icon-btn:hover { transform: scale(1.08); background: #FFFFFF; }
+    .mini-icon-btn.saved { color: var(--emerald); font-weight: 700; }
     .sight-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .sight-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
-    .sight-desc { font-size: 0.9rem; color: var(--navy-muted); line-height: 1.5; flex: 1; }
-    .sight-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--surface-soft); font-size: 0.8rem; color: var(--navy-muted); }
+    .sight-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .sight-title { font-size: 1.03rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .sight-desc { font-size: 0.89rem; color: var(--navy-muted); line-height: 1.5; flex: 1; }
+    .sight-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-soft);
+      font-size: 0.8rem;
+      color: var(--navy-muted);
+    }
 
     /* Sections */
-    .section { padding: 56px 0; }
-    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section { padding: 56px 0; scroll-margin-top: 76px; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
     .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
-    .section-subtitle { color: var(--navy-muted); font-size: 1rem; margin-top: 6px; max-width: 560px; }
+    .section-subtitle { color: var(--navy-muted); font-size: 1rem; margin-top: 6px; max-width: 580px; }
 
     .destinations-grid, .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .dest-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.25s ease, box-shadow 0.25s ease; cursor: pointer; display: flex; flex-direction: column; }
-    .dest-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .dest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .dest-card:hover, .dest-card:focus-visible { transform: translateY(-5px); box-shadow: var(--shadow-md); outline: 2px solid var(--emerald); outline-offset: 2px; }
     .dest-img-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-soft); }
     .dest-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
     .dest-card:hover .dest-img-wrap img { transform: scale(1.05); }
-    .dest-tag { position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.92); color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .dest-fav-btn { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.92); color: var(--navy); font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, background 0.2s ease; }
+    .dest-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .dest-fav-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
     .dest-fav-btn:hover { transform: scale(1.08); background: #FFFFFF; }
     .dest-fav-btn.saved { color: var(--emerald); }
     .dest-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -273,16 +759,56 @@
     .dest-desc { font-size: 0.93rem; color: var(--navy-muted); flex: 1; }
     .dest-cta { color: var(--emerald); font-weight: 600; font-size: 0.92rem; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
 
-    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer; }
-    .feature-card:hover { transform: translateY(-4px); border-color: var(--emerald); }
-    .feature-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--emerald-soft); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px; }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .feature-card:hover, .feature-card:focus-visible { transform: translateY(-4px); border-color: var(--emerald); outline: none; box-shadow: var(--shadow-md); }
+    .feature-card.pulse { border-color: var(--emerald); box-shadow: 0 0 0 4px var(--emerald-soft); }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
     .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
     .feature-card p { font-size: 0.95rem; color: var(--navy-muted); margin-bottom: 14px; }
 
     .closing-section { padding: 32px 0 72px; }
-    .closing-banner { background: var(--navy); color: #FFFFFF; border-radius: var(--radius-lg); padding: 64px 32px; text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
-    .closing-banner h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .closing-banner p { color: rgba(255, 255, 255, 0.82); max-width: 540px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .closing-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 64px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .closing-banner::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(8, 122, 96, 0.35), transparent 70%);
+      top: -160px;
+      right: -120px;
+      pointer-events: none;
+    }
+    .closing-banner h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; position: relative; }
+    .closing-banner p { color: rgba(255, 255, 255, 0.84); max-width: 540px; margin: 0 auto 28px; font-size: 1.05rem; position: relative; }
 
     .site-footer { border-top: 1px solid var(--border); background: #F4F1EB; padding: 48px 0 32px; }
     .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
@@ -290,36 +816,164 @@
     .footer-col ul { list-style: none; display: grid; gap: 10px; }
     .footer-col a { font-size: 0.92rem; color: var(--navy-muted); cursor: pointer; }
     .footer-col a:hover { color: var(--emerald); }
-    .footer-bottom { padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--navy-muted); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--navy-muted);
+    }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(16, 35, 51, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 35, 51, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border-radius: var(--radius-md); width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 28px; position: relative; }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      position: relative;
+      animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
     .modal-title { font-size: 1.3rem; font-weight: 800; }
-    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--navy); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .modal-close:hover { background: var(--surface-soft); }
+
     .saved-list { display: grid; gap: 12px; }
-    .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-    .saved-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .saved-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
     .saved-thumb { width: 56px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--surface-soft); flex-shrink: 0; }
-    .saved-item-name { font-weight: 700; font-size: 0.98rem; cursor: pointer; color: var(--navy); }
+    .saved-item-text { min-width: 0; flex: 1; }
+    .saved-item-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--navy);
+      word-break: break-word;
+    }
     .saved-item-name:hover { color: var(--emerald); }
-    .saved-item-meta { font-size: 0.82rem; color: var(--navy-muted); }
+    .saved-item-name.visited { text-decoration: line-through; color: var(--navy-muted); }
+    .saved-item-meta { font-size: 0.8rem; color: var(--navy-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .saved-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
     .form-group { margin-bottom: 14px; }
     .form-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
-    .form-input { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); color: var(--navy); font-size: 0.95rem; outline: none; }
+    .input-with-btn { display: flex; gap: 8px; align-items: center; }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 0.95rem;
+      outline: none;
+    }
     .form-input:focus { border-color: var(--emerald); background: #FFFFFF; }
-    .demo-note { background: var(--emerald-soft); color: var(--emerald); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; margin-bottom: 16px; }
+    .demo-note {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .status-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .status-box.ok { display: block; background: var(--emerald-soft); color: var(--emerald); }
+    .status-box.err { display: block; background: var(--danger-soft); color: var(--danger); }
+    .status-box.warn { display: block; background: var(--warning-bg); color: var(--warning-text); }
     .empty-state { text-align: center; padding: 32px 16px; color: var(--navy-muted); }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 300; white-space: nowrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      max-width: calc(100vw - 32px);
+      white-space: normal;
+      text-align: center;
+    }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 980px) {
       .nav-links, .header-actions { display: none; }
       .mobile-menu-btn { display: flex; }
       .result-hero { grid-template-columns: 1fr; }
+      .result-hero-media { min-height: 240px; max-height: 360px; aspect-ratio: 16 / 10; }
+      .overview-jump-grid { grid-template-columns: repeat(2, 1fr); }
+      .facts-grid, .rich-blocks-grid { grid-template-columns: 1fr; }
       .gallery-grid, .destinations-grid, .features-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -329,7 +983,15 @@
       .search-box { flex-direction: column; border-radius: 20px; padding: 10px; }
       .search-input-wrap { width: 100%; padding-left: 10px; }
       .search-submit { width: 100%; }
+      .result-hero-body { padding: 22px; }
+      .info-panel { padding: 20px; }
+      .overview-jump-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-list { padding-left: 14px; margin-left: 4px; }
+      .timeline-item::before { left: -21px; }
+      .saved-item { flex-direction: column; align-items: stretch; }
+      .saved-item-actions { justify-content: flex-end; }
       .gallery-grid, .destinations-grid, .features-grid, .footer-grid { grid-template-columns: 1fr; }
+      .closing-banner { padding: 48px 20px; }
     }
   </style>
 </head>
@@ -337,28 +999,30 @@
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a class="logo" href="#top"><span class="logo-star">✦</span><span>SecretCity</span></a>
+        <a class="logo" href="#top" id="logoBtn"><span class="logo-star">✦</span><span>SecretCity</span></a>
         <nav aria-label="Əsas menyu">
-          <ul class="nav-links">
-            <li><a href="#top" class="active">Ana səhifə</a></li>
-            <li><a href="#destinations">Kəşf et</a></li>
-            <li><a href="#features">Gizli incilər</a></li>
-            <li><a href="#features">Mədəniyyət</a></li>
-            <li><a href="#trip" id="navTripLink">Səyahətim</a></li>
+          <ul class="nav-links" id="desktopNav">
+            <li><a href="#top" class="active" data-nav="home">Ana səhifə</a></li>
+            <li><a href="#destinations" data-nav="explore">Kəşf et</a></li>
+            <li><a href="#features" data-nav="gems">Gizli incilər</a></li>
+            <li><a href="#features" data-nav="culture">Mədəniyyət</a></li>
+            <li><a href="#trip" id="navTripLink" data-nav="trip">Səyahətim</a></li>
           </ul>
         </nav>
         <div class="header-actions">
           <button class="btn btn-outline icon-btn" id="openSettingsBtn" type="button" title="API Ayarları" aria-label="API Ayarları">⚙️</button>
-          <button class="btn btn-outline" id="openFavoritesBtn" type="button">Seçilmişlər <span class="badge-count" id="favCountBadge">0</span></button>
+          <button class="btn btn-outline" id="openFavoritesBtn" type="button">
+            Seçilmişlər <span class="badge-count" id="favCountBadge">0</span>
+          </button>
           <button class="btn btn-primary" id="openAuthBtn" type="button">Daxil ol</button>
         </div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menyunu aç">☰</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menyunu aç" aria-expanded="false">☰</button>
       </div>
       <div class="mobile-nav" id="mobileNav">
-        <a href="#top" data-mobile-close>Ana səhifə</a>
-        <a href="#destinations" data-mobile-close>Kəşf et</a>
-        <a href="#features" data-mobile-close>Gizli incilər</a>
-        <a href="#features" data-mobile-close>Mədəniyyət</a>
+        <a href="#top" data-mobile-close data-nav="home">Ana səhifə</a>
+        <a href="#destinations" data-mobile-close data-nav="explore">Kəşf et</a>
+        <a href="#features" data-mobile-close data-nav="gems">Gizli incilər</a>
+        <a href="#features" data-mobile-close data-nav="culture">Mədəniyyət</a>
         <a href="#trip" id="mobileTripLink" data-mobile-close>Səyahətim</a>
         <div class="mobile-nav-actions">
           <button class="btn btn-outline" id="mobileSettingsBtn" type="button">⚙️ API Ayarları</button>
@@ -373,7 +1037,11 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-card">
-          <img class="hero-bg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80" alt="Günəşli sahil şəhəri" />
+          <img
+            class="hero-bg"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80"
+            alt="Günəşli sahil şəhəri mənzərəsi"
+          />
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <span class="hero-eyebrow">Real məkanlar • Tarix • Mədəniyyət • HD Fotolar</span>
@@ -382,9 +1050,16 @@
             <form class="search-box" id="searchForm" autocomplete="off">
               <div class="search-input-wrap">
                 <span class="search-icon" aria-hidden="true">⌕</span>
-                <input type="text" id="searchInput" class="search-input" placeholder="Şəhər və ya ölkə yaz (məs: Bakı, Roma, Kioto)..." aria-label="Şəhər və ya ölkə axtarışı" />
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="search-input"
+                  enterkeyhint="search"
+                  placeholder="Şəhər və ya ölkə yaz (məs: Bakı, Roma, Kioto)..."
+                  aria-label="Şəhər və ya ölkə axtarışı"
+                />
               </div>
-              <button type="submit" class="btn btn-primary search-submit">Kəşf et</button>
+              <button type="submit" class="btn btn-primary search-submit" id="searchSubmitBtn">Kəşf et</button>
             </form>
             <div class="hero-suggestions">
               <button type="button" class="suggestion-chip" data-query="Bakı">Bakı</button>
@@ -403,7 +1078,7 @@
         <div class="results-topbar">
           <div>
             <h2 class="section-title" id="resultsHeading">Axtarış nəticələri</h2>
-            <p class="section-subtitle" id="resultsSubheading">Məlumatlar Wikipedia, fotolar isə Unsplash / Wikimedia mənbələrindən gətirilir.</p>
+            <p class="section-subtitle" id="resultsSubheading">Məlumatlar Wikipedia, Wikidata və Wikimedia Commons mənbələrindən canlı gətirilir.</p>
           </div>
           <button type="button" class="btn btn-outline" id="clearResultsBtn">Nəticələri gizlət ✕</button>
         </div>
@@ -421,11 +1096,11 @@
           <button type="button" class="btn btn-soft" id="randomExploreBtn">Təsadüfi şəhər kəşf et</button>
         </div>
         <div class="destinations-grid">
-          <article class="dest-card" data-city="Kioto">
+          <article class="dest-card" data-city="Kioto" role="button" tabindex="0" aria-label="Kioto şəhərini kəşf et">
             <div class="dest-img-wrap">
               <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Kioto" loading="lazy" />
               <span class="dest-tag">Yaponiya</span>
-              <button class="dest-fav-btn" type="button" data-fav-city="Kioto" aria-label="Kioto seçilmişlərə əlavə et">♡</button>
+              <button class="dest-fav-btn" type="button" data-fav-city="Kioto" aria-label="Kioto seçilmişlərə əlavə et" aria-pressed="false">♡</button>
             </div>
             <div class="dest-body">
               <h3 class="dest-title">Kioto</h3>
@@ -433,11 +1108,11 @@
               <span class="dest-cta">Kəşf et →</span>
             </div>
           </article>
-          <article class="dest-card" data-city="İstanbul">
+          <article class="dest-card" data-city="İstanbul" role="button" tabindex="0" aria-label="İstanbul şəhərini kəşf et">
             <div class="dest-img-wrap">
               <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80" alt="İstanbul" loading="lazy" />
               <span class="dest-tag">Türkiyə</span>
-              <button class="dest-fav-btn" type="button" data-fav-city="İstanbul" aria-label="İstanbul seçilmişlərə əlavə et">♡</button>
+              <button class="dest-fav-btn" type="button" data-fav-city="İstanbul" aria-label="İstanbul seçilmişlərə əlavə et" aria-pressed="false">♡</button>
             </div>
             <div class="dest-body">
               <h3 class="dest-title">İstanbul</h3>
@@ -445,11 +1120,11 @@
               <span class="dest-cta">Kəşf et →</span>
             </div>
           </article>
-          <article class="dest-card" data-city="Marrakeş">
+          <article class="dest-card" data-city="Marrakeş" role="button" tabindex="0" aria-label="Marrakeş şəhərini kəşf et">
             <div class="dest-img-wrap">
               <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=80" alt="Marrakeş" loading="lazy" />
               <span class="dest-tag">Mərakeş</span>
-              <button class="dest-fav-btn" type="button" data-fav-city="Marrakeş" aria-label="Marrakeş seçilmişlərə əlavə et">♡</button>
+              <button class="dest-fav-btn" type="button" data-fav-city="Marrakeş" aria-label="Marrakeş seçilmişlərə əlavə et" aria-pressed="false">♡</button>
             </div>
             <div class="dest-body">
               <h3 class="dest-title">Marrakeş</h3>
@@ -470,20 +1145,20 @@
           </div>
         </div>
         <div class="features-grid">
-          <div class="feature-card" id="cardGems">
-            <div class="feature-icon">💎</div>
+          <div class="feature-card" id="cardGems" role="button" tabindex="0">
+            <div class="feature-icon" aria-hidden="true">💎</div>
             <h3>Gizli incilər</h3>
             <p>Şəhərin tanınmış abidələri ilə yanaşı az bilinən küçələrini və yerli məkanlarını kəşf et.</p>
             <span class="dest-cta">İdeyaları gör →</span>
           </div>
-          <div class="feature-card" id="cardCulture">
-            <div class="feature-icon">🎭</div>
+          <div class="feature-card" id="cardCulture" role="button" tabindex="0">
+            <div class="feature-icon" aria-hidden="true">🎭</div>
             <h3>Mədəniyyət və həyat</h3>
             <p>Tarix, ənənələr, maraqlı faktlar və yerli mətbəx haqqında real mənbələrə əsaslanan məlumatlar.</p>
             <span class="dest-cta">Mədəniyyətə bax →</span>
           </div>
-          <div class="feature-card" id="cardMyTrip">
-            <div class="feature-icon">🧭</div>
+          <div class="feature-card" id="cardMyTrip" role="button" tabindex="0">
+            <div class="feature-icon" aria-hidden="true">🧭</div>
             <h3>Öz səyahətin</h3>
             <p>Bəyəndiyin məkanları Seçilmişlərə və ya şəxsi Səyahətim siyahısına əlavə et, öz planını qur.</p>
             <span class="dest-cta">Planını aç →</span>
@@ -508,7 +1183,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="logo" style="margin-bottom: 12px;"><span class="logo-star">✦</span><span>SecretCity</span></div>
-          <p style="font-size: 0.92rem; color: var(--navy-muted); max-width: 280px;">Səyahətçilər üçün real məlumatlara əsaslanan kəşf platforması.</p>
+          <p style="font-size: 0.92rem; color: var(--navy-muted); max-width: 280px;">Səyahətçilər üçün real məlumatlara əsaslanan kəşf platforması. Şəhərləri tələsmədən, dərindən tanı.</p>
         </div>
         <div class="footer-col">
           <h4>Kəşf et</h4>
@@ -524,19 +1199,23 @@
           <ul>
             <li><a id="footerFavLink">Seçilmişlər</a></li>
             <li><a id="footerTripLink">Səyahətim</a></li>
-            <li><a id="footerSettingsLink">API Ayarları</a></li>
+            <li><a id="footerGemsLink">Gizli incilər</a></li>
+            <li><a id="footerCultureLink">Mədəniyyət</a></li>
+            <li><a id="footerAboutLink">Haqqımızda</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Hesab</h4>
+          <h4>Hesab və mənbələr</h4>
           <ul>
             <li><a id="footerAuthLink">Daxil ol (Demo)</a></li>
+            <li><a id="footerSettingsLink">API Ayarları</a></li>
+            <li><a id="footerSourcesLink">Məlumat mənbələri</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 SecretCity. Bütün hüquqlar qorunur.</span>
-        <span>Məlumatlar: Wikipedia &amp; Unsplash / Wikimedia API</span>
+        <span>Məlumatlar: Wikipedia, Wikidata &amp; Wikimedia Commons / Unsplash API</span>
       </div>
     </div>
   </footer>
@@ -548,14 +1227,19 @@
         <h3 class="modal-title" id="settingsModalTitle">API Ayarları (Unsplash)</h3>
         <button class="modal-close" type="button" data-close-modal="settingsModal" aria-label="Bağla">✕</button>
       </div>
-      <div class="demo-note">Unsplash <strong>Access Key</strong> kodunuz yalnız sizin brauzerinizdə (localStorage) saxlanılır və yüksək keyfiyyətli fotolar gətirmək üçün istifadə olunur.</div>
+      <div class="demo-note">Unsplash <strong>Access Key</strong> yalnız sizin brauzerinizdə (localStorage) saxlanılır. Açar olmadan da sayt Wikipedia / Wikimedia Commons fotoları ilə tam işləyir.</div>
+      <div id="keyStatusBox" class="status-box" role="status"></div>
       <form id="settingsForm">
         <div class="form-group">
-          <label class="form-label" for="unsplashKeyInput">Unsplash Access Key</label>
-          <input class="form-input" id="unsplashKeyInput" type="password" placeholder="Access Key kodunu bura yapışdır..." />
+          <label class="form-label" for="unsplashKeyInput">Unsplash Access Key (Secret Key lazım deyil)</label>
+          <div class="input-with-btn">
+            <input class="form-input" id="unsplashKeyInput" type="password" placeholder="Access Key kodunu bura yapışdır..." autocomplete="off" />
+            <button type="button" class="btn btn-outline btn-sm" id="toggleKeyVisBtn" aria-label="Açarı göstər və ya gizlət">Göstər</button>
+          </div>
         </div>
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="submit" class="btn btn-primary" style="flex:1;">Yadda saxla</button>
+          <button type="button" class="btn btn-soft" id="testKeyBtn">Açarı yoxla</button>
           <button type="button" class="btn btn-danger-soft" id="clearKeyBtn">Sil</button>
         </div>
       </form>
@@ -579,7 +1263,7 @@
         <button class="modal-close" type="button" data-close-modal="tripModal" aria-label="Bağla">✕</button>
       </div>
       <form id="addTripForm" style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
-        <input type="text" id="customTripInput" class="form-input" style="flex:1; min-width:180px;" placeholder="Yeni şəhər və ya məkan əlavə et..." />
+        <input type="text" id="customTripInput" class="form-input" style="flex:1; min-width:180px;" placeholder="Yeni şəhər və ya məkan əlavə et..." aria-label="Səyahətə əlavə ediləcək məkan" />
         <button type="submit" class="btn btn-primary">Əlavə et</button>
       </form>
       <div id="tripListContainer"></div>
@@ -616,40 +1300,286 @@
         user: 'secretcity_demo_user_v1',
         unsplashKey: 'secretcity_unsplash_key_v1'
       };
-      const RANDOM_CITIES = ['Bakı', 'Kioto', 'İstanbul', 'Marrakeş', 'Barselona', 'Roma', 'Lissabon', 'Praqa', 'Tbilisi', 'Vyana'];
 
-      const state = {
-        favorites: loadJSON(STORAGE_KEYS.favorites, []),
-        trip: loadJSON(STORAGE_KEYS.trip, []),
-        user: loadJSON(STORAGE_KEYS.user, null),
-        unsplashKey: localStorage.getItem(STORAGE_KEYS.unsplashKey) || '',
-        currentPlace: null,
-        activeTab: 'overview'
+      const RANDOM_CITIES = [
+        'Bakı', 'Kioto', 'İstanbul', 'Marrakeş', 'Barselona', 'Roma',
+        'Lissabon', 'Praqa', 'Tbilisi', 'Vyana', 'Alberobello', 'Kotor', 'Xiva', 'Chefchaouen'
+      ];
+
+      const FALLBACK_IMG_SVG =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">' +
+          '<rect width="640" height="480" fill="#E6F3EF"/>' +
+          '<path d="M0 360 L180 210 L320 320 L460 180 L640 330 L640 480 L0 480 Z" fill="#C4DFD6"/>' +
+          '<circle cx="490" cy="115" r="38" fill="#FAF8F5"/>' +
+          '<text x="320" y="425" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="600" fill="#087A60">Şəkil mövcud deyil</text>' +
+          '</svg>'
+        );
+
+      const BAD_IMAGE_PATTERNS = /\.(svg|tif|tiff|pdf|webm|ogv)(\?|$)|flag_of|coat_of_arms|locator|location_map|blank_map|_map\.|map_of|logo|emblem|seal_of|icon|symbol|diagram|chart|graph|signature/i;
+      const BAD_SIGHT_TITLES = /^(list of|history of|economy of|politics of|culture of|demographics of|geography of|education in|transport in|timeline of|outline of|index of|administrative divisions|mayoral|elections in)/i;
+      const NON_SIGHT_WORDS = /\b(football club|fc |soccer|election|mayor|political|treaty|war of|battle of|census|highway|airline|minister|ambassador|newspaper|television|radio station|university of|college|school|hospital|cemetery|bus station|railway line|metro line|district|province|region|municipality|borough)\b/i;
+
+      const IGNORED_HEADINGS = [
+        'references', 'external links', 'see also', 'notes', 'further reading', 'bibliography',
+        'sources', 'citations', 'gallery', 'explanatory notes', 'notes and references',
+        'twin towns', 'sister cities', 'international relations', 'notable people', 'notable residents',
+        'people', 'awards', 'honours', 'rankings', 'government', 'politics', 'local government',
+        'administrative divisions', 'mayors', 'law enforcement', 'crime', 'military', 'healthcare',
+        'hospitals', 'sanitation', 'utilities', 'public services',
+        'istinadlar', 'xarici keçidlər', 'həmçinin bax', 'ədəbiyyat', 'qeydlər', 'mənbələr',
+        'qalereya', 'şəkillər', 'filmoqrafiya', 'qardaşlaşmış şəhərlər', 'tanınmış şəxslər',
+        'məşhur sakinlər', 'inzibati bölgü', 'siyasət', 'hökumət'
+      ];
+
+      // Section matching across ALL heading levels (==, ===, ====)
+      const SECTION_PATTERNS = {
+        history: {
+          include: [
+            'tarix', 'qədim', 'orta əsr', 'yeni dövr', 'müasir dövr', 'xronologiya', 'tarixi dövr',
+            'history', 'prehistory', 'antiquity', 'origins', 'founding', 'medieval', 'middle ages',
+            'early modern', 'modern era', '20th century', '21st century', '19th century', 'timeline',
+            'classical period', 'roman', 'ottoman', 'byzantine', 'islamic period', 'colonial'
+          ],
+          exclude: ['etymology', 'etimologiya', 'cuisine', 'mətbəx', 'sports history', 'natural history']
+        },
+        culture: {
+          include: [
+            'mədəniyyət', 'incəsənət', 'memarlıq', 'musiqi', 'teatr', 'muzey', 'ədəbiyyat',
+            'ənənə', 'festival', 'kino', 'yaradıcılıq', 'opera', 'balet', 'abidə', 'idman',
+            'culture', 'arts', 'architecture', 'music', 'theatre', 'theater', 'museum', 'gallery',
+            'heritage', 'literature', 'traditions', 'festival', 'cinema', 'film', 'performing arts',
+            'visual arts', 'fashion', 'nightlife', 'entertainment', 'folklore', 'religion', 'sports',
+            'landmarks', 'monuments', 'parks', 'public spaces', 'libraries', 'media'
+          ],
+          exclude: ['cuisine', 'food', 'gastronomy', 'culinary', 'dining', 'drink', 'mətbəx', 'kulinariya', 'qastronomi', 'yemək', 'təam', 'qida', 'içki']
+        },
+        cuisine: {
+          include: [
+            'mətbəx', 'kulinariya', 'qastronomi', 'yemək', 'təam', 'qida', 'içki', 'şirniyyat', 'restoran',
+            'cuisine', 'gastronomy', 'culinary', 'food and drink', 'food', 'dining', 'traditional dish',
+            'signature dish', 'street food', 'local dish', 'drinks', 'beverages', 'specialties', 'desserts',
+            'restaurants', 'cafés', 'cafes', 'tea culture', 'wine', 'coffee'
+          ],
+          exclude: ['food security', 'fast food industry', 'agriculture', 'water supply']
+        },
+        factsDeep: {
+          include: [
+            'etimologiya', 'adının mənşəyi', 'ad mənşəyi', 'ləqəb', 'turizm', 'görməli yerlər', 'simvol',
+            'coğrafiya', 'iqlim', 'şəhər mənzərəsi', 'demoqrafiya', 'əhali',
+            'etymology', 'name', 'names', 'toponymy', 'nickname', 'motto', 'tourism', 'cityscape',
+            'geography', 'topography', 'climate', 'demographics', 'world heritage', 'unesco',
+            'sister', 'symbols', 'flags', 'coat of arms', 'overview', 'innovation', 'science', 'economy'
+          ],
+          exclude: ['history', 'tarix', 'cuisine', 'mətbəx', 'food', 'politics', 'crime']
+        }
       };
 
+      // Thematic fact categories for rich, engaging "Maraqlı faktlar" cards
+      const FACT_CATEGORIES = {
+        etymology: {
+          label: 'Adın mənşəyi',
+          icon: '📜',
+          az: ['adını', 'adlandırıl', 'mənşəyi', 'mənasını verir', 'mənası ', 'sözündən yaran', 'əvvəllər ', 'qədim adı', 'etimolog'],
+          en: ['named after', 'derives from', 'derived from', 'origin of the name', 'originally called', 'originally named', 'etymology', 'meaning "', 'means "', 'name comes from', 'literally means']
+        },
+        records: {
+          label: 'Rekordlar və ilklər',
+          icon: '🏆',
+          az: ['ən qədim', 'ən böyük', 'ən hündür', 'ən uzun', 'ən aşağı', 'ən kiçik', 'ən sıx', 'ən çox', 'yeganə', 'ilk dəfə', 'dünyanın ilk', 'dünyada ilk', 'rekord', 'biri sayılır', 'biri hesab olunur'],
+          en: ['oldest', 'largest', 'biggest', 'highest', 'tallest', 'lowest', 'deepest', 'longest', 'smallest', 'most populous', 'most visited', 'first ', 'only city', 'only place', 'world\'s first', 'world\'s largest', 'world\'s oldest', 'guinness', 'record']
+        },
+        heritage: {
+          label: 'UNESCO və irs',
+          icon: '🏛️',
+          az: ['unesco', 'ümumdünya irs', 'qoruğ', 'tarixi mərkəz', 'memarlıq abidə', 'dünya mədəni irs'],
+          en: ['unesco', 'world heritage', 'cultural heritage', 'historic centre', 'historic center', 'protected site', 'ancient monument', 'masterpiece']
+        },
+        identity: {
+          label: 'Xüsusi simvol',
+          icon: '✨',
+          az: ['ləqəb', 'məşhurdur', 'simvolu', 'tanınır', 'beşiyi', 'ürəyi', 'paytaxtı kimi', 'qitənin', 'fərqlənir'],
+          en: ['known as', 'nicknamed', 'nickname', 'symbol of', 'famous for', 'renowned for', 'birthplace of', 'home to', 'global city', 'capital of', 'heart of', 'hub for', 'iconic']
+        },
+        geography: {
+          label: 'Qeyri-adi coğrafiya',
+          icon: '🌍',
+          az: ['iki qitə', 'dəniz səviyyə', 'boğaz', 'yarımada', 'ada', 'vulkan', 'səhra', 'vahə', 'dağların', 'sahilində', 'səviyyəsindən aşağı', 'küləklər'],
+          en: ['two continents', 'straddles', 'below sea level', 'sea level', 'strait', 'peninsula', 'island', 'volcan', 'desert', 'oasis', 'surrounded by mountains', 'coastline', 'elevation', 'unique geography', 'highest point', 'lowest point']
+        },
+        tourism: {
+          label: 'Turizm və populyarlıq',
+          icon: '✈️',
+          az: ['milyon turist', 'milyon ziyarətçi', 'turist', 'ziyarətçi', 'festival', 'sərgi', 'karnaval', 'ən çox ziyarət'],
+          en: ['million visitors', 'million tourists', 'tourist destination', 'popular destination', 'attracts', 'visitors per year', 'visitors annually', 'most-visited', 'major tourist', 'annual festival']
+        },
+        culture_fun: {
+          label: 'Maraqlı detal',
+          icon: '🎭',
+          az: ['əfsanə', 'rəvayət', 'mərasim', 'ilham', 'film', 'roman', 'bazar', 'ənənəvi', 'ixtira', 'yaradılıb'],
+          en: ['legend', 'myth', 'folklore', 'invented', 'inspired', 'featured in', 'filmed in', 'ceremony', 'centuries-old', 'bazaar', 'tradition', 'UNESCO Creative', 'registered']
+        }
+      };
+
+      const CULTURE_ICONS = [
+        { k: ['memarlıq', 'architecture', 'landmarks', 'monuments', 'building'], icon: '🏛️' },
+        { k: ['muzey', 'museum', 'gallery', 'incəsənət', 'arts', 'visual'], icon: '🖼️' },
+        { k: ['musiqi', 'music', 'opera', 'balet', 'teatr', 'theatre', 'theater', 'performing'], icon: '🎵' },
+        { k: ['festival', 'kino', 'cinema', 'film', 'entertainment', 'nightlife'], icon: '🎉' },
+        { k: ['ədəbiyyat', 'literature', 'library', 'libraries', 'media'], icon: '📚' },
+        { k: ['idman', 'sport', 'football', 'olympic'], icon: '⚽' },
+        { k: ['park', 'garden', 'bağ', 'təbiət'], icon: '🌳' }
+      ];
+
+      // Safe storage wrappers
+      function safeGetStorage(key) { try { return window.localStorage.getItem(key); } catch { return null; } }
+      function safeSetStorage(key, value) { try { window.localStorage.setItem(key, value); return true; } catch { return false; } }
+      function safeRemoveStorage(key) { try { window.localStorage.removeItem(key); return true; } catch { return false; } }
       function loadJSON(key, fallback) {
-        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+        try { const raw = safeGetStorage(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
       }
-      function saveJSON(key, value) {
-        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      function saveJSON(key, value) { try { return safeSetStorage(key, JSON.stringify(value)); } catch { return false; } }
+      function loadList(key) {
+        const val = loadJSON(key, []);
+        if (!Array.isArray(val)) return [];
+        return val.filter(item => item && typeof item.name === 'string' && item.name.trim().length > 0);
+      }
+      function loadUser() {
+        const val = loadJSON(STORAGE_KEYS.user, null);
+        return (val && typeof val.name === 'string' && typeof val.email === 'string') ? val : null;
+      }
+
+      const state = {
+        favorites: loadList(STORAGE_KEYS.favorites),
+        trip: loadList(STORAGE_KEYS.trip),
+        user: loadUser(),
+        unsplashKey: safeGetStorage(STORAGE_KEYS.unsplashKey) || '',
+        currentPlace: null,
+        activeTab: 'overview',
+        galleryMode: 'sights',
+        searchRequestId: 0,
+        activeController: null,
+        lastFocusedEl: null
+      };
+
+      // Helpers
+      function normalizeKey(str = '') {
+        return String(str).trim().toLocaleLowerCase('az').replace(/\s+/g, ' ');
       }
       function escapeHTML(str = '') {
-        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
+      function safeUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        try {
+          const parsed = new URL(url, window.location.href);
+          return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+        } catch {
+          return '';
+        }
+      }
+      function translateUrl(url) {
+        const clean = safeUrl(url);
+        if (!clean) return '';
+        return safeUrl(`https://translate.google.com/translate?sl=en&tl=az&u=${encodeURIComponent(clean)}`);
+      }
+      function truncateText(str = '', max = 140) {
+        const clean = String(str).replace(/\s+/g, ' ').trim();
+        if (clean.length <= max) return clean;
+        return clean.slice(0, max).replace(/\s+\S*$/, '') + '…';
+      }
+      function formatNumber(num) {
+        if (!Number.isFinite(num)) return '';
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function stripWikiNoise(text = '') {
+        return String(text)
+          .replace(/\[\d+\]/g, '')
+          .replace(/\[citation needed\]/gi, '')
+          .replace(/\(\s*listen\s*\)/gi, '')
+          .replace(/\(\s*help·info\s*\)/gi, '')
+          .replace(/\(\s*[;,]\s*\)/g, '')
+          .replace(/\(\s*\)/g, '')
+          .replace(/\s+([,.;:!?])/g, '$1')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+      function splitSentences(text) {
+        if (!text) return [];
+        const safe = stripWikiNoise(text)
+          .replace(/\b(e\.g|i\.e|etc|vs|approx|ca|St|Dr|Mr|Mrs|Ms|Prof|No|Vol|pp|sq)\./gi, '$1\u0000')
+          .replace(/(^|\s)(e\.ə|b\.e|məs|təx|akad|prof|dos|şəh|səh|bax|şək)\./gi, '$1$2\u0000')
+          .replace(/(\d)\.(\d)/g, '$1\u0000$2')
+          .replace(/(^|\s)([A-ZƏĞIİÖŞÜÇ])\.\s+/g, '$1$2\u0000 ');
+        const parts = [];
+        const regex = /[^.!?]+[.!?]+["”’'»)]*(?:\s+|$)|[^.!?]+$/g;
+        let m;
+        while ((m = regex.exec(safe)) !== null) {
+          const s = m[0].replace(/\u0000/g, '.').trim();
+          if (s) parts.push(s);
+        }
+        return parts;
+      }
+      function getCultureIcon(heading = '') {
+        const low = normalizeKey(heading);
+        for (const row of CULTURE_ICONS) {
+          if (row.k.some(term => low.includes(term))) return row.icon;
+        }
+        return '🎭';
+      }
+
+      // Global image error fallback
+      document.addEventListener('error', e => {
+        const img = e.target;
+        if (!img || img.tagName !== 'IMG' || img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        if (img.classList.contains('saved-thumb') || img.classList.contains('hero-bg')) {
+          img.style.display = 'none';
+        } else {
+          img.src = FALLBACK_IMG_SVG;
+        }
+      }, true);
+
       function showToast(message) {
         const toast = document.getElementById('toast');
         toast.textContent = message;
         toast.classList.add('show');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
       }
 
-      function openModal(id) { document.getElementById(id)?.classList.add('open'); document.body.style.overflow = 'hidden'; }
-      function closeModal(id) {
-        document.getElementById(id)?.classList.remove('open');
-        if (!document.querySelector('.modal-backdrop.open')) document.body.style.overflow = '';
+      // Modals
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        if (!document.querySelector('.modal-backdrop.open')) state.lastFocusedEl = document.activeElement;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        const firstFocusable = modal.querySelector('input, button:not(.modal-close), [tabindex="0"]') || modal.querySelector('.modal-close');
+        setTimeout(() => firstFocusable?.focus(), 30);
       }
-      function closeAllModals() { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); document.body.style.overflow = ''; }
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('open');
+        if (!document.querySelector('.modal-backdrop.open')) {
+          document.body.style.overflow = '';
+          state.lastFocusedEl?.focus?.();
+          state.lastFocusedEl = null;
+        }
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        document.body.style.overflow = '';
+        state.lastFocusedEl?.focus?.();
+        state.lastFocusedEl = null;
+      }
       function openInfoModal(title, html) {
         document.getElementById('infoModalTitle').textContent = title;
         document.getElementById('infoModalBody').innerHTML = html;
@@ -658,388 +1588,1748 @@
 
       document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
       document.querySelectorAll('.modal-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b) closeModal(b.id); }));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
-
-      // Settings modal
-      function openSettings() {
-        document.getElementById('unsplashKeyInput').value = state.unsplashKey;
-        openModal('settingsModal');
-      }
-      document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
-      document.getElementById('mobileSettingsBtn').addEventListener('click', openSettings);
-      document.getElementById('footerSettingsLink').addEventListener('click', openSettings);
-      document.getElementById('settingsForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const key = document.getElementById('unsplashKeyInput').value.trim();
-        state.unsplashKey = key;
-        localStorage.setItem(STORAGE_KEYS.unsplashKey, key);
-        closeModal('settingsModal');
-        showToast(key ? 'Unsplash API açarı yadda saxlanıldı!' : 'API açarı silindi');
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (document.querySelector('.modal-backdrop.open')) closeAllModals();
+          else closeMobileNav();
+        }
       });
-      document.getElementById('clearKeyBtn').addEventListener('click', () => {
-        state.unsplashKey = '';
-        localStorage.removeItem(STORAGE_KEYS.unsplashKey);
-        document.getElementById('unsplashKeyInput').value = '';
-        showToast('Unsplash API açarı silindi');
+
+      // Mobile nav
+      function closeMobileNav() {
+        const nav = document.getElementById('mobileNav');
+        const btn = document.getElementById('mobileMenuBtn');
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      }
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const nav = document.getElementById('mobileNav');
+        const btn = document.getElementById('mobileMenuBtn');
+        const isOpen = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? '✕' : '☰';
+      });
+      document.querySelectorAll('[data-mobile-close]').forEach(a => a.addEventListener('click', closeMobileNav));
+
+      function setActiveNav(key) {
+        document.querySelectorAll('#desktopNav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === key));
+      }
+      function pulseCard(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('pulse');
+        void el.offsetWidth;
+        el.classList.add('pulse');
+        setTimeout(() => el.classList.remove('pulse'), 1600);
+      }
+      document.querySelectorAll('#desktopNav a[data-nav], #mobileNav a[data-nav]').forEach(a => {
+        a.addEventListener('click', () => {
+          const nav = a.dataset.nav;
+          if (nav) setActiveNav(nav);
+          if (nav === 'gems') setTimeout(() => pulseCard('cardGems'), 250);
+          if (nav === 'culture') setTimeout(() => pulseCard('cardCulture'), 250);
+        });
       });
 
       // Favorites & Trip
-      function isFavorite(name) { return state.favorites.some(i => i.name.toLowerCase() === name.toLowerCase()); }
-      function isInTrip(name) { return state.trip.some(i => i.name.toLowerCase() === name.toLowerCase()); }
+      function isFavorite(name) {
+        const key = normalizeKey(name);
+        return state.favorites.some(i => normalizeKey(i.name) === key);
+      }
+      function isInTrip(name) {
+        const key = normalizeKey(name);
+        return state.trip.some(i => normalizeKey(i.name) === key);
+      }
       function toggleFavorite(name, image = '', desc = '') {
-        if (isFavorite(name)) {
-          state.favorites = state.favorites.filter(i => i.name.toLowerCase() !== name.toLowerCase());
-          showToast(`"${name}" Seçilmişlərdən silindi`);
+        const cleanName = String(name || '').trim();
+        if (!cleanName) return;
+        const key = normalizeKey(cleanName);
+        if (isFavorite(cleanName)) {
+          state.favorites = state.favorites.filter(i => normalizeKey(i.name) !== key);
+          showToast(`"${cleanName}" Seçilmişlərdən silindi`);
         } else {
-          state.favorites.unshift({ name, image, desc });
-          showToast(`"${name}" Seçilmişlərə əlavə edildi`);
+          state.favorites.unshift({ name: cleanName, image: safeUrl(image), desc: String(desc || '').trim(), addedAt: new Date().toISOString() });
+          showToast(`"${cleanName}" Seçilmişlərə əlavə edildi`);
         }
         saveJSON(STORAGE_KEYS.favorites, state.favorites);
         updateUIState();
       }
       function toggleTrip(name, image = '', desc = '') {
-        if (isInTrip(name)) {
-          state.trip = state.trip.filter(i => i.name.toLowerCase() !== name.toLowerCase());
-          showToast(`"${name}" Səyahətim siyahısından silindi`);
+        const cleanName = String(name || '').trim();
+        if (!cleanName) return;
+        const key = normalizeKey(cleanName);
+        if (isInTrip(cleanName)) {
+          state.trip = state.trip.filter(i => normalizeKey(i.name) !== key);
+          showToast(`"${cleanName}" Səyahətim siyahısından silindi`);
         } else {
-          state.trip.unshift({ name, image, desc });
-          showToast(`"${name}" Səyahətim siyahısına əlavə edildi`);
+          state.trip.unshift({ name: cleanName, image: safeUrl(image), desc: String(desc || '').trim(), visited: false, addedAt: new Date().toISOString() });
+          showToast(`"${cleanName}" Səyahətim siyahısına əlavə edildi`);
         }
         saveJSON(STORAGE_KEYS.trip, state.trip);
         updateUIState();
       }
+      function toggleTripVisited(name) {
+        const key = normalizeKey(name);
+        const item = state.trip.find(i => normalizeKey(i.name) === key);
+        if (!item) return;
+        item.visited = !item.visited;
+        saveJSON(STORAGE_KEYS.trip, state.trip);
+        renderTripModal();
+      }
+
       function updateUIState() {
         const count = state.favorites.length;
         document.getElementById('favCountBadge').textContent = count;
         document.getElementById('mobileFavCount').textContent = count;
+
         document.querySelectorAll('[data-fav-city]').forEach(btn => {
           const saved = isFavorite(btn.dataset.favCity);
           btn.textContent = saved ? '♥' : '♡';
           btn.classList.toggle('saved', saved);
+          btn.setAttribute('aria-pressed', String(saved));
         });
+
         const authLabel = state.user ? `👤 ${state.user.name}` : 'Daxil ol';
         document.getElementById('openAuthBtn').textContent = authLabel;
         document.getElementById('mobileAuthBtn').textContent = authLabel;
+
         if (state.currentPlace) {
           const f = document.getElementById('resultFavBtn');
           const t = document.getElementById('resultTripBtn');
           if (f) f.textContent = isFavorite(state.currentPlace.title) ? '♥ Seçilmişlərdədir' : '♡ Seçilmişlərə əlavə et';
           if (t) t.textContent = isInTrip(state.currentPlace.title) ? '✓ Səyahətimdədir' : '+ Səyahətimə əlavə et';
+
+          document.querySelectorAll('[data-sight-fav]').forEach(btn => {
+            const saved = isFavorite(btn.dataset.sightFav);
+            btn.textContent = saved ? '♥' : '♡';
+            btn.classList.toggle('saved', saved);
+            btn.setAttribute('aria-pressed', String(saved));
+          });
+          document.querySelectorAll('[data-sight-trip]').forEach(btn => {
+            const saved = isInTrip(btn.dataset.sightTrip);
+            btn.textContent = saved ? '✓' : '+';
+            btn.classList.toggle('saved', saved);
+            btn.setAttribute('aria-pressed', String(saved));
+          });
         }
       }
 
       function renderFavoritesModal() {
         const c = document.getElementById('favoritesListContainer');
-        if (!state.favorites.length) { c.innerHTML = `<div class="empty-state">Hələ heç bir məkan seçilməyib.</div>`; return; }
-        c.innerHTML = `<div class="saved-list">${state.favorites.map(i => `
-          <div class="saved-item">
-            <div class="saved-item-info">
-              ${i.image ? `<img class="saved-thumb" src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}">` : ''}
-              <div>
-                <div class="saved-item-name" data-open-city="${escapeHTML(i.name)}">${escapeHTML(i.name)}</div>
-                <div class="saved-item-meta">${escapeHTML((i.desc || 'Saxlanılmış istiqamət').slice(0, 60))}</div>
+        if (!state.favorites.length) {
+          c.innerHTML = `<div class="empty-state">Hələ heç bir məkan seçilməyib. Şəhər axtarın və ya kartlardakı ♡ düyməsinə klikləyin.</div>`;
+          return;
+        }
+        c.innerHTML = `<div class="saved-list">${state.favorites.map(i => {
+          const thumb = safeUrl(i.image);
+          return `
+            <div class="saved-item">
+              <div class="saved-item-info">
+                ${thumb ? `<img class="saved-thumb" src="${escapeHTML(thumb)}" alt="${escapeHTML(i.name)}" loading="lazy">` : ''}
+                <div class="saved-item-text">
+                  <div class="saved-item-name" data-open-city="${escapeHTML(i.name)}">${escapeHTML(i.name)}</div>
+                  <div class="saved-item-meta">${escapeHTML(truncateText(i.desc || 'Saxlanılmış istiqamət', 65))}</div>
+                </div>
               </div>
-            </div>
-            <button type="button" class="btn btn-danger-soft" data-remove-fav="${escapeHTML(i.name)}">Sil</button>
-          </div>`).join('')}</div>`;
+              <div class="saved-item-actions">
+                <button type="button" class="btn btn-soft btn-sm" data-open-city="${escapeHTML(i.name)}">Bax</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-remove-fav="${escapeHTML(i.name)}">Sil</button>
+              </div>
+            </div>`;
+        }).join('')}</div>`;
         c.querySelectorAll('[data-open-city]').forEach(el => el.addEventListener('click', () => { closeModal('favoritesModal'); searchDestination(el.dataset.openCity); }));
         c.querySelectorAll('[data-remove-fav]').forEach(b => b.addEventListener('click', () => { toggleFavorite(b.dataset.removeFav); renderFavoritesModal(); }));
       }
+
       function renderTripModal() {
         const c = document.getElementById('tripListContainer');
-        if (!state.trip.length) { c.innerHTML = `<div class="empty-state">Səyahət siyahınız boşdur.</div>`; return; }
-        c.innerHTML = `<div class="saved-list">${state.trip.map(i => `
-          <div class="saved-item">
-            <div class="saved-item-info">
-              ${i.image ? `<img class="saved-thumb" src="${escapeHTML(i.image)}" alt="${escapeHTML(i.name)}">` : ''}
-              <div>
-                <div class="saved-item-name" data-open-city="${escapeHTML(i.name)}">${escapeHTML(i.name)}</div>
-                <div class="saved-item-meta">${escapeHTML((i.desc || 'Planlaşdırılmış məkan').slice(0, 60))}</div>
+        if (!state.trip.length) {
+          c.innerHTML = `<div class="empty-state">Səyahət siyahınız boşdur. Yuxarıdan məkan əlavə edin və ya axtarış nəticəsindən seçin.</div>`;
+          return;
+        }
+        c.innerHTML = `<div class="saved-list">${state.trip.map(i => {
+          const thumb = safeUrl(i.image);
+          return `
+            <div class="saved-item">
+              <div class="saved-item-info">
+                ${thumb ? `<img class="saved-thumb" src="${escapeHTML(thumb)}" alt="${escapeHTML(i.name)}" loading="lazy">` : ''}
+                <div class="saved-item-text">
+                  <div class="saved-item-name ${i.visited ? 'visited' : ''}" data-open-city="${escapeHTML(i.name)}">${escapeHTML(i.name)}</div>
+                  <div class="saved-item-meta">${i.visited ? '✓ Gəzilib • ' : ''}${escapeHTML(truncateText(i.desc || 'Planlaşdırılmış məkan', 55))}</div>
+                </div>
               </div>
-            </div>
-            <button type="button" class="btn btn-danger-soft" data-remove-trip="${escapeHTML(i.name)}">Sil</button>
-          </div>`).join('')}</div>`;
+              <div class="saved-item-actions">
+                <button type="button" class="btn ${i.visited ? 'btn-soft' : 'btn-outline'} btn-sm" data-visit-trip="${escapeHTML(i.name)}" title="Gəzildi kimi işarələ">${i.visited ? 'Gəzilib' : '✓'}</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-remove-trip="${escapeHTML(i.name)}">Sil</button>
+              </div>
+            </div>`;
+        }).join('')}</div>`;
         c.querySelectorAll('[data-open-city]').forEach(el => el.addEventListener('click', () => { closeModal('tripModal'); searchDestination(el.dataset.openCity); }));
+        c.querySelectorAll('[data-visit-trip]').forEach(b => b.addEventListener('click', () => toggleTripVisited(b.dataset.visitTrip)));
         c.querySelectorAll('[data-remove-trip]').forEach(b => b.addEventListener('click', () => { toggleTrip(b.dataset.removeTrip); renderTripModal(); }));
       }
+
       function renderAuthModal() {
         const body = document.getElementById('authModalBody');
         if (state.user) {
-          body.innerHTML = `<div class="demo-note">Bu demo hesabdır.</div><p style="margin-bottom:16px;">Xoş gəldiniz, <strong>${escapeHTML(state.user.name)}</strong>.</p><button type="button" class="btn btn-danger-soft" id="logoutBtn" style="width:100%;">Hesabdan çıx</button>`;
-          document.getElementById('logoutBtn').addEventListener('click', () => { state.user = null; saveJSON(STORAGE_KEYS.user, null); updateUIState(); closeModal('authModal'); showToast('Hesabdan çıxış edildi'); });
+          body.innerHTML = `
+            <div class="demo-note">Bu demo hesabdır. Məlumatlar yalnız brauzerinizdə (localStorage) saxlanılır.</div>
+            <p style="margin-bottom:16px;">Xoş gəldiniz, <strong>${escapeHTML(state.user.name)}</strong> (${escapeHTML(state.user.email)}).</p>
+            <button type="button" class="btn btn-danger-soft" id="logoutBtn" style="width:100%;">Hesabdan çıx</button>
+          `;
+          document.getElementById('logoutBtn').addEventListener('click', () => {
+            state.user = null;
+            saveJSON(STORAGE_KEYS.user, null);
+            updateUIState();
+            closeModal('authModal');
+            showToast('Demo hesabdan çıxış edildi');
+          });
         } else {
-          body.innerHTML = `<div class="demo-note">Qeyd: Bu yalnız demo girişidir.</div><form id="demoLoginForm"><div class="form-group"><label class="form-label" for="demoName">Adınız</label><input class="form-input" id="demoName" required /></div><div class="form-group"><label class="form-label" for="demoEmail">E-poçt</label><input class="form-input" id="demoEmail" type="email" required /></div><button type="submit" class="btn btn-primary" style="width:100%;">Daxil ol</button></form>`;
+          body.innerHTML = `
+            <div class="demo-note">Qeyd: Bu yalnız demo girişidir — real server və ya şifrə yoxlanışı yoxdur.</div>
+            <form id="demoLoginForm">
+              <div class="form-group">
+                <label class="form-label" for="demoName">Adınız</label>
+                <input class="form-input" id="demoName" type="text" placeholder="Məs: Aysel" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="demoEmail">E-poçt (demo)</label>
+                <input class="form-input" id="demoEmail" type="email" placeholder="aysel@example.com" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Daxil ol</button>
+            </form>
+          `;
           document.getElementById('demoLoginForm').addEventListener('submit', e => {
             e.preventDefault();
-            state.user = { name: document.getElementById('demoName').value.trim(), email: document.getElementById('demoEmail').value.trim() };
-            saveJSON(STORAGE_KEYS.user, state.user); updateUIState(); closeModal('authModal'); showToast(`Xoş gəldiniz, ${state.user.name}!`);
+            const name = document.getElementById('demoName').value.trim();
+            const email = document.getElementById('demoEmail').value.trim();
+            if (!name || !email) { showToast('Zəhmət olmasa ad və e-poçtu düzgün doldurun.'); return; }
+            state.user = { name, email };
+            saveJSON(STORAGE_KEYS.user, state.user);
+            updateUIState();
+            closeModal('authModal');
+            showToast(`Xoş gəldiniz, ${name}!`);
           });
         }
       }
 
-      // APIs: Wikipedia + Unsplash (with Wikimedia fallback)
-      async function fetchJSON(url, headers = {}) {
-        const res = await fetch(url, { headers });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
+      // Settings modal
+      function setKeyStatus(type, msg) {
+        const box = document.getElementById('keyStatusBox');
+        box.className = 'status-box' + (type ? ' ' + type : '');
+        box.textContent = msg || '';
       }
-      async function fetchUnsplashPhotos(query, perPage = 7) {
-        if (!state.unsplashKey) return [];
-        try {
-          const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query + ' travel landmark')}&per_page=${perPage}&orientation=landscape`;
-          const data = await fetchJSON(url, { Authorization: `Client-ID ${state.unsplashKey}` });
-          return (data.results || []).map(p => ({
-            url: p.urls.regular,
-            title: p.alt_description ? p.alt_description.charAt(0).toUpperCase() + p.alt_description.slice(1) : `${query} mənzərəsi`,
-            desc: p.description || `${query} şəhərindən yüksək keyfiyyətli foto.`,
-            author: p.user?.name || 'Unsplash',
-            authorUrl: `${p.user?.links?.html || 'https://unsplash.com'}?utm_source=SecretCity&utm_medium=referral`,
-            sourceUrl: 'https://unsplash.com?utm_source=SecretCity&utm_medium=referral',
-            sourceLabel: 'Unsplash'
-          }));
-        } catch {
-          return [];
+      function openSettings() {
+        closeMobileNav();
+        const input = document.getElementById('unsplashKeyInput');
+        input.value = state.unsplashKey;
+        input.type = 'password';
+        document.getElementById('toggleKeyVisBtn').textContent = 'Göstər';
+        setKeyStatus(
+          state.unsplashKey ? 'ok' : '',
+          state.unsplashKey ? 'Açar saxlanılıb. İstəsəniz "Açarı yoxla" ilə statusu test edin.' : ''
+        );
+        openModal('settingsModal');
+      }
+      document.getElementById('toggleKeyVisBtn').addEventListener('click', () => {
+        const input = document.getElementById('unsplashKeyInput');
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        document.getElementById('toggleKeyVisBtn').textContent = hidden ? 'Gizlət' : 'Göstər';
+      });
+      document.getElementById('settingsForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const key = document.getElementById('unsplashKeyInput').value.trim();
+        state.unsplashKey = key;
+        if (key) {
+          safeSetStorage(STORAGE_KEYS.unsplashKey, key);
+          setKeyStatus('ok', 'Unsplash API açarı yadda saxlanıldı.');
+          showToast('Unsplash API açarı yadda saxlanıldı!');
+        } else {
+          safeRemoveStorage(STORAGE_KEYS.unsplashKey);
+          setKeyStatus('', '');
+          showToast('Unsplash API açarı silindi');
         }
-      }
-      async function fetchWikiSightsFallback(lang, query) {
-        try {
-          const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query + ' landmark OR museum OR architecture')}&gsrlimit=12&prop=pageimages|description|extracts&exintro=1&exsentences=1&explaintext=1&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
-          const data = await fetchJSON(url);
-          return Object.values(data?.query?.pages || {})
-            .filter(p => p.thumbnail?.source)
-            .slice(0, 6)
-            .map(p => ({
-              url: p.thumbnail.source,
-              title: p.title,
-              desc: p.description || (p.extract ? p.extract.slice(0, 120) : `${query} ilə bağlı görməli məkan.`),
-              author: 'Wikimedia Commons',
-              authorUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
-              sourceUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
-              sourceLabel: lang === 'az' ? 'Wikipedia AZ' : 'Wikipedia EN'
-            }));
-        } catch {
-          return [];
+      });
+      document.getElementById('testKeyBtn').addEventListener('click', async () => {
+        const key = document.getElementById('unsplashKeyInput').value.trim();
+        if (!key) { setKeyStatus('warn', 'Əvvəlcə Access Key daxil edin.'); return; }
+        const btn = document.getElementById('testKeyBtn');
+        btn.disabled = true;
+        setKeyStatus('warn', 'Yoxlanılır…');
+        const result = await fetchUnsplashPhotos('Baku', key, 1);
+        btn.disabled = false;
+        if (result.error === 'invalid_key') setKeyStatus('err', 'Açar yanlışdır (401). Access Key (Secret Key deyil!) yapışdırdığınıza əmin olun.');
+        else if (result.error === 'rate_limited') setKeyStatus('warn', 'Saatlıq sorğu limiti dolub (403). Bir az sonra yenidən yoxlayın.');
+        else if (result.error) setKeyStatus('err', 'Bağlantı xətası: Unsplash serverinə qoşulmaq mümkün olmadı.');
+        else setKeyStatus('ok', 'Əla! Unsplash açarı aktivdir və işləyir.');
+      });
+      document.getElementById('clearKeyBtn').addEventListener('click', () => {
+        state.unsplashKey = '';
+        safeRemoveStorage(STORAGE_KEYS.unsplashKey);
+        document.getElementById('unsplashKeyInput').value = '';
+        setKeyStatus('', '');
+        showToast('Unsplash API açarı silindi');
+      });
+
+      // Fetch helper with timeout + abort
+      async function fetchJSON(url, { headers = {}, timeout = 14000, signal = null } = {}) {
+        const localCtrl = new AbortController();
+        const timer = setTimeout(() => localCtrl.abort(), timeout);
+        const onExternalAbort = () => localCtrl.abort();
+        if (signal) {
+          if (signal.aborted) { clearTimeout(timer); throw new DOMException('Aborted', 'AbortError'); }
+          signal.addEventListener('abort', onExternalAbort, { once: true });
         }
-      }
-      async function wikiSearch(lang, query) {
-        const data = await fetchJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=1&format=json&origin=*`);
-        return data?.query?.search?.[0]?.title || null;
-      }
-      async function wikiSummary(lang, title) {
-        const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
-        return res.ok ? res.json() : null;
-      }
-      async function wikiExtract(lang, title) {
-        const data = await fetchJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(title)}&format=json&origin=*`);
-        return Object.values(data?.query?.pages || {})[0]?.extract || '';
-      }
-      function splitParas(text, keywords) {
-        if (!text) return [];
-        return text
-          .split(/\n+/)
-          .map(p => p.trim())
-          .filter(p => p.length > 70 && keywords.some(k => p.toLowerCase().includes(k)))
-          .slice(0, 2);
+        try {
+          const res = await fetch(url, { headers, signal: localCtrl.signal });
+          if (!res.ok) { const err = new Error(`HTTP ${res.status}`); err.status = res.status; throw err; }
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+          if (signal) signal.removeEventListener('abort', onExternalAbort);
+        }
       }
 
+      // Wikipedia helpers
+      function isDisambiguation(summary) {
+        if (!summary) return false;
+        if (summary.type === 'disambiguation') return true;
+        const txt = `${summary.description || ''} ${summary.extract || ''}`;
+        return /may refer to|dəqiqləşdirmə|aşağıdakı mənalar/i.test(txt);
+      }
+      function isCountryArticle(summary) {
+        if (!summary) return false;
+        const txt = `${summary.description || ''} ${(summary.extract || '').slice(0, 180)}`;
+        return /\b(country|sovereign state|republic|kingdom|federation|island country|nation in)\b/i.test(txt) ||
+          /ölkə|dövlət|respublika|krallıq|federasiya/i.test(txt);
+      }
+      async function wikiSearchCandidates(lang, query, signal, limit = 5) {
+        const url = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srnamespace=0&srlimit=${limit}&format=json&formatversion=2&origin=*`;
+        const data = await fetchJSON(url, { signal });
+        return data?.query?.search || [];
+      }
+      async function wikiSummary(lang, title, signal) {
+        try {
+          const slug = encodeURIComponent(String(title).replace(/ /g, '_'));
+          return await fetchJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${slug}`, { signal });
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          return null;
+        }
+      }
+      async function findBestWikiPage(lang, query, signal) {
+        const candidates = await wikiSearchCandidates(lang, query, signal, 5);
+        for (const item of candidates) {
+          if (/dəqiqləşdirmə|disambiguation/i.test(item.snippet || '') || /\(dəqiqləşdirmə\)|\(disambiguation\)/i.test(item.title)) continue;
+          const summary = await wikiSummary(lang, item.title, signal);
+          if (summary && !isDisambiguation(summary) && summary.type !== 'no-extract') {
+            return { title: summary.title, summary };
+          }
+        }
+        return null;
+      }
+
+      // Single combined Wikipedia call for extract + langlink + Wikidata Q-id
+      async function fetchWikiPageFull(lang, title, targetLang, signal) {
+        if (!title) return { title: null, extract: '', langlink: null, qid: null };
+        try {
+          const llPart = targetLang ? `&lllang=${targetLang}` : '';
+          const propPart = targetLang ? 'extracts|langlinks|pageprops' : 'extracts|pageprops';
+          const url = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=${propPart}${llPart}&ppprop=wikibase_item&explaintext=1&exsectionformat=wiki&redirects=1&titles=${encodeURIComponent(title)}&format=json&formatversion=2&origin=*`;
+          const data = await fetchJSON(url, { signal });
+          const page = data?.query?.pages?.[0];
+          if (!page || page.missing) return { title: null, extract: '', langlink: null, qid: null };
+          return {
+            title: page.title || title,
+            extract: page.extract || '',
+            langlink: page.langlinks?.[0]?.title || null,
+            qid: page.pageprops?.wikibase_item || null
+          };
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          return { title, extract: '', langlink: null, qid: null };
+        }
+      }
+
+      // Fetch dedicated sub-article (e.g. "Azerbaijani cuisine", "Catalan cuisine", "History of Barcelona")
+      async function fetchSubArticle(lang, queries, titleRegex, minChars, signal) {
+        for (const q of queries) {
+          if (!q) continue;
+          try {
+            const hits = await wikiSearchCandidates(lang, q, signal, 4);
+            for (const hit of hits) {
+              if (/^(list of|siyahısı|kateqoriya|category:|index of)/i.test(hit.title)) continue;
+              if (!titleRegex.test(hit.title)) continue;
+              const full = await fetchWikiPageFull(lang, hit.title, null, signal);
+              if (full.extract && full.extract.length >= minChars) {
+                return {
+                  title: full.title,
+                  lang,
+                  extract: full.extract,
+                  url: safeUrl(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(full.title.replace(/ /g, '_'))}`)
+                };
+              }
+            }
+          } catch (err) {
+            if (err.name === 'AbortError') throw err;
+          }
+        }
+        return null;
+      }
+
+      // Wikidata structured facts (Country, Population, Area, Elevation, Inception, Nickname, Motto)
+      function pickLatestClaim(claims = []) {
+        if (!Array.isArray(claims) || !claims.length) return null;
+        const valid = claims.filter(c => c?.mainsnak?.datavalue?.value !== undefined && c.rank !== 'deprecated');
+        if (!valid.length) return null;
+        valid.sort((a, b) => {
+          const prefA = a.rank === 'preferred' ? 1 : 0;
+          const prefB = b.rank === 'preferred' ? 1 : 0;
+          const timeA = a.qualifiers?.P585?.[0]?.datavalue?.value?.time || '';
+          const timeB = b.qualifiers?.P585?.[0]?.datavalue?.value?.time || '';
+          if (timeA && timeB && timeA !== timeB) return timeB.localeCompare(timeA);
+          return prefB - prefA;
+        });
+        return valid[0];
+      }
+      function parseWikidataYear(timeStr = '') {
+        const m = String(timeStr).match(/^([+-])(\d+)-/);
+        if (!m) return null;
+        const year = Number(m[2]);
+        if (!Number.isFinite(year) || year === 0) return null;
+        return m[1] === '-' ? `e.ə. ${year}` : `${year}`;
+      }
+      async function fetchWikidataFacts(qid, signal) {
+        const empty = { kpis: [], countryAz: '', countryEn: '', nicknames: [], motto: '' };
+        if (!qid) return empty;
+        try {
+          const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qid)}&props=claims|labels&languages=az|en&format=json&origin=*`;
+          const data = await fetchJSON(url, { signal, timeout: 9000 });
+          const ent = data?.entities?.[qid];
+          if (!ent || !ent.claims) return empty;
+          const c = ent.claims;
+          const kpis = [];
+          let countryAz = '';
+          let countryEn = '';
+
+          // Country (P17)
+          const countryClaim = pickLatestClaim(c.P17);
+          const countryId = countryClaim?.mainsnak?.datavalue?.value?.id;
+          if (countryId) {
+            try {
+              const cd = await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(countryId)}&props=labels&languages=az|en&format=json&origin=*`, { signal, timeout: 7000 });
+              const ce = cd?.entities?.[countryId]?.labels || {};
+              countryAz = ce.az?.value || '';
+              countryEn = ce.en?.value || '';
+              const label = countryAz || countryEn;
+              if (label) kpis.push({ label: 'Ölkə', value: label });
+            } catch (err) {
+              if (err.name === 'AbortError') throw err;
+            }
+          }
+
+          // Population (P1082)
+          const popClaim = pickLatestClaim(c.P1082);
+          if (popClaim) {
+            const amount = Number(popClaim.mainsnak.datavalue.value.amount);
+            if (Number.isFinite(amount) && amount > 0) {
+              const yr = parseWikidataYear(popClaim.qualifiers?.P585?.[0]?.datavalue?.value?.time || '');
+              kpis.push({ label: 'Əhali', value: `${formatNumber(amount)}${yr ? ` (${yr})` : ''}` });
+            }
+          }
+
+          // Area (P2046) — strict unit conversion
+          const areaClaim = pickLatestClaim(c.P2046);
+          if (areaClaim) {
+            const val = areaClaim.mainsnak.datavalue.value;
+            const amount = Number(val.amount);
+            const unit = String(val.unit || '');
+            let km2 = null;
+            if (Number.isFinite(amount) && amount > 0) {
+              if (unit.endsWith('/Q712226')) km2 = amount;
+              else if (unit.endsWith('/Q25343')) km2 = amount / 1e6;
+              else if (unit.endsWith('/Q2489298')) km2 = amount * 2.58999;
+              else if (unit.endsWith('/Q35852')) km2 = amount / 100;
+            }
+            if (km2 !== null && km2 > 0) {
+              const formatted = km2 >= 10 ? formatNumber(km2) : km2.toFixed(2);
+              kpis.push({ label: 'Sahə', value: `${formatted} km²` });
+            }
+          }
+
+          // Elevation (P2044)
+          const elevClaim = pickLatestClaim(c.P2044);
+          if (elevClaim) {
+            const val = elevClaim.mainsnak.datavalue.value;
+            const amount = Number(val.amount);
+            const unit = String(val.unit || '');
+            let meters = null;
+            if (Number.isFinite(amount)) {
+              if (unit.endsWith('/Q11573')) meters = amount;
+              else if (unit.endsWith('/Q3710')) meters = amount * 0.3048;
+            }
+            if (meters !== null) {
+              kpis.push({ label: 'Hündürlük', value: `${Math.round(meters)} m` });
+            }
+          }
+
+          // Founded / Inception (P571)
+          const incClaim = pickLatestClaim(c.P571);
+          if (incClaim) {
+            const yr = parseWikidataYear(incClaim.mainsnak.datavalue.value?.time || '');
+            if (yr) kpis.push({ label: 'Təsis / Yaranma', value: yr });
+          }
+
+          // Nicknames (P1449) & Motto (P1451)
+          const nicknames = [];
+          for (const n of (c.P1449 || [])) {
+            const dv = n?.mainsnak?.datavalue?.value;
+            if (!dv?.text) continue;
+            if (dv.language === 'az' || dv.language === 'en') {
+              const txt = dv.text.trim();
+              if (txt && txt.length < 70 && !nicknames.includes(txt)) nicknames.push(txt);
+            }
+            if (nicknames.length >= 2) break;
+          }
+          let motto = '';
+          for (const m of (c.P1451 || [])) {
+            const dv = m?.mainsnak?.datavalue?.value;
+            if (dv?.text && (dv.language === 'az' || dv.language === 'en')) {
+              motto = dv.text.trim();
+              if (dv.language === 'az') break;
+            }
+          }
+
+          return { kpis, countryAz, countryEn, nicknames, motto };
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          return empty;
+        }
+      }
+
+      // Hierarchical Wikipedia Parser (captures ALL heading levels: ==, ===, ====)
+      function parseWikiNodes(rawText) {
+        if (!rawText) return [];
+        const lines = String(rawText).split('\n');
+        const nodes = [];
+        const stack = [];
+        let current = { heading: '__intro__', level: 1, parentHeading: '', paragraphs: [] };
+        let ignoreLevel = 0;
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const match = line.match(/^(={2,5})\s*(.+?)\s*\1$/);
+          if (match) {
+            const level = match[1].length;
+            const heading = stripWikiNoise(match[2]);
+            const headingLow = normalizeKey(heading);
+
+            if (ignoreLevel && level <= ignoreLevel) ignoreLevel = 0;
+            if (ignoreLevel) continue;
+
+            if (current.paragraphs.length) nodes.push(current);
+
+            if (IGNORED_HEADINGS.some(h => headingLow === h || headingLow.startsWith(h + ' ') || headingLow.endsWith(' ' + h))) {
+              ignoreLevel = level;
+              current = { heading: '__ignored__', level, parentHeading: '', paragraphs: [] };
+              continue;
+            }
+
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            const parentHeading = stack.length ? stack[stack.length - 1].heading : '';
+            stack.push({ level, heading });
+            current = { heading, level, parentHeading, paragraphs: [] };
+            continue;
+          }
+
+          if (ignoreLevel || current.heading === '__ignored__') continue;
+          const cleaned = stripWikiNoise(line);
+          if (cleaned.length < 45) continue;
+          if (/^(see also|main article|further information|həmçinin bax|əsas məqalə)\s*:/i.test(cleaned)) continue;
+          current.paragraphs.push(cleaned);
+        }
+
+        if (!ignoreLevel && current.heading !== '__ignored__' && current.paragraphs.length) {
+          nodes.push(current);
+        }
+        return nodes;
+      }
+
+      function nodeMatchesRule(node, rule) {
+        if (!node || node.heading === '__intro__') return false;
+        const hLow = normalizeKey(node.heading);
+        if (rule.exclude && rule.exclude.some(ex => hLow.includes(ex))) return false;
+        return rule.include.some(inc => hLow.includes(inc));
+      }
+
+      function collectSectionGroups(nodes, rule, { maxGroups = 6, maxParasPerGroup = 3, maxTotalChars = 3600 } = {}) {
+        const groups = [];
+        const seenPara = new Set();
+        let totalChars = 0;
+
+        for (const node of nodes) {
+          if (!nodeMatchesRule(node, rule)) continue;
+          const paras = [];
+          for (const p of node.paragraphs) {
+            const sig = normalizeKey(p.slice(0, 90));
+            if (seenPara.has(sig)) continue;
+            seenPara.add(sig);
+            paras.push(p);
+            totalChars += p.length;
+            if (paras.length >= maxParasPerGroup || totalChars >= maxTotalChars) break;
+          }
+          if (paras.length) {
+            groups.push({
+              heading: node.heading,
+              parentHeading: node.parentHeading,
+              paragraphs: paras
+            });
+          }
+          if (groups.length >= maxGroups || totalChars >= maxTotalChars) break;
+        }
+        return { groups, totalChars };
+      }
+
+      function collectSubArticleOverviewGroups(nodes, { maxGroups = 6, maxParasPerGroup = 3, maxTotalChars = 3800 } = {}) {
+        const groups = [];
+        const seenPara = new Set();
+        let totalChars = 0;
+
+        for (const node of nodes) {
+          const paras = [];
+          for (const p of node.paragraphs) {
+            const sig = normalizeKey(p.slice(0, 90));
+            if (seenPara.has(sig)) continue;
+            seenPara.add(sig);
+            paras.push(p);
+            totalChars += p.length;
+            if (paras.length >= maxParasPerGroup || totalChars >= maxTotalChars) break;
+          }
+          if (paras.length) {
+            groups.push({
+              heading: node.heading === '__intro__' ? 'Ümumi xülasə' : node.heading,
+              parentHeading: node.parentHeading,
+              paragraphs: paras
+            });
+          }
+          if (groups.length >= maxGroups || totalChars >= maxTotalChars) break;
+        }
+        return { groups, totalChars };
+      }
+
+      // Build rich, diverse, non-duplicated "Maraqlı faktlar" cards + deep read paragraphs
+      function buildInterestingFacts({ azNodes, enNodes, wikidata, cityTitle }) {
+        const usedSigs = new Set();
+        const buckets = {};
+        Object.keys(FACT_CATEGORIES).forEach(k => { buckets[k] = []; });
+
+        // Add structured Wikidata nickname/motto facts if available
+        if (wikidata.nicknames.length) {
+          buckets.identity.push({
+            catKey: 'identity',
+            label: FACT_CATEGORIES.identity.label,
+            icon: FACT_CATEGORIES.identity.icon,
+            text: `${cityTitle} rəsmi və tarixi mənbələrdə həm də “${wikidata.nicknames.join('” / “')}” ləqəbi ilə tanınır.`,
+            lang: 'az',
+            score: 100
+          });
+        }
+        if (wikidata.motto) {
+          buckets.identity.push({
+            catKey: 'identity',
+            label: FACT_CATEGORIES.identity.label,
+            icon: FACT_CATEGORIES.identity.icon,
+            text: `Şəhərin devizi: “${wikidata.motto}”.`,
+            lang: 'az',
+            score: 95
+          });
+        }
+
+        const scanNodes = (nodes, lang) => {
+          for (const node of nodes) {
+            const hLow = normalizeKey(node.heading);
+            // Slight bonus if coming from Etymology/Tourism/Heritage headings
+            const headingBonus = /etymolog|etimolog|name|adının|tourism|turizm|unesco|world heritage|landmark|simvol|nickname|ləqəb/.test(hLow) ? 2 : 0;
+
+            for (const para of node.paragraphs) {
+              const sentences = splitSentences(para);
+              for (const rawS of sentences) {
+                const s = stripWikiNoise(rawS);
+                if (s.length < 62 || s.length > 360) continue;
+                if (/^(the average|average|temperatures? in|in the \d{4} census|according to the \d{4}|coordinates|see also)/i.test(s)) continue;
+                if (/^(orta temperatur|siyahıyaalma|koordinatlar|həmçinin bax)/i.test(s)) continue;
+
+                const low = normalizeKey(s);
+                const sig = low.slice(0, 72);
+                if (usedSigs.has(sig)) continue;
+
+                let bestCat = null;
+                let bestScore = 0;
+
+                for (const [catKey, meta] of Object.entries(FACT_CATEGORIES)) {
+                  const words = lang === 'az' ? meta.az : meta.en;
+                  let score = headingBonus;
+                  for (const w of words) {
+                    if (low.includes(w)) score += 3;
+                  }
+                  if (hLow.includes('etymolog') || hLow.includes('etimolog') || hLow.includes('adının')) {
+                    if (catKey === 'etymology') score += 4;
+                  }
+                  if (score > bestScore && score >= 3) {
+                    bestScore = score;
+                    bestCat = catKey;
+                  }
+                }
+
+                if (bestCat) {
+                  // Favor AZ slightly if same relevance, otherwise richer EN sentences
+                  const finalScore = bestScore + (lang === 'az' ? 1.5 : 0) + (/\d/.test(s) ? 0.6 : 0);
+                  buckets[bestCat].push({
+                    catKey: bestCat,
+                    label: FACT_CATEGORIES[bestCat].label,
+                    icon: FACT_CATEGORIES[bestCat].icon,
+                    text: s,
+                    lang,
+                    score: finalScore,
+                    sig
+                  });
+                }
+              }
+            }
+          }
+        };
+
+        scanNodes(azNodes, 'az');
+        scanNodes(enNodes, 'en');
+
+        // Pick diverse cards across categories (up to 2 per category, targeting 9–10 total cards)
+        const cards = [];
+        const pickedSigs = new Set();
+        const catOrder = ['etymology', 'records', 'heritage', 'identity', 'geography', 'tourism', 'culture_fun'];
+
+        for (const cat of catOrder) {
+          buckets[cat].sort((a, b) => b.score - a.score);
+        }
+
+        // Round 1: top 1 from each category
+        for (const cat of catOrder) {
+          for (const item of buckets[cat]) {
+            const key = item.sig || normalizeKey(item.text.slice(0, 72));
+            if (pickedSigs.has(key)) continue;
+            pickedSigs.add(key);
+            cards.push(item);
+            break;
+          }
+        }
+        // Round 2: top 2nd from each category until 10 cards
+        for (const cat of catOrder) {
+          if (cards.length >= 10) break;
+          for (const item of buckets[cat]) {
+            const key = item.sig || normalizeKey(item.text.slice(0, 72));
+            if (pickedSigs.has(key)) continue;
+            pickedSigs.add(key);
+            cards.push(item);
+            break;
+          }
+        }
+
+        // If still under 6 cards, pull informative narrative sentences from intro/body
+        if (cards.length < 6) {
+          const allSources = [
+            ...azNodes.map(n => ({ n, lang: 'az' })),
+            ...enNodes.map(n => ({ n, lang: 'en' }))
+          ];
+          for (const { n, lang } of allSources) {
+            if (cards.length >= 8) break;
+            for (const para of n.paragraphs) {
+              for (const s of splitSentences(para)) {
+                if (s.length < 75 || s.length > 320) continue;
+                const key = normalizeKey(s.slice(0, 72));
+                if (pickedSigs.has(key)) continue;
+                pickedSigs.add(key);
+                cards.push({
+                  catKey: 'culture_fun',
+                  label: 'Əhəmiyyətli fakt',
+                  icon: '💡',
+                  text: s,
+                  lang,
+                  score: 1
+                });
+                break;
+              }
+              if (cards.length >= 8) break;
+            }
+          }
+        }
+
+        // Build deep narrative paragraphs from Etymology, Tourism, Geography/Cityscape, Climate
+        const deepAz = collectSectionGroups(azNodes, SECTION_PATTERNS.factsDeep, { maxGroups: 4, maxParasPerGroup: 2, maxTotalChars: 2400 });
+        const deepEn = collectSectionGroups(enNodes, SECTION_PATTERNS.factsDeep, { maxGroups: 5, maxParasPerGroup: 2, maxTotalChars: 3000 });
+        const deepGroups = [];
+        const usedDeepHeading = new Set();
+
+        for (const g of deepAz.groups) {
+          deepGroups.push({ ...g, lang: 'az' });
+          usedDeepHeading.add(normalizeKey(g.heading));
+        }
+        if (deepAz.totalChars < 1200) {
+          for (const g of deepEn.groups) {
+            if (deepGroups.length >= 5) break;
+            const hk = normalizeKey(g.heading);
+            if (usedDeepHeading.has(hk)) continue;
+            deepGroups.push({ ...g, lang: 'en' });
+            usedDeepHeading.add(hk);
+          }
+        }
+
+        return { cards: cards.slice(0, 10), deepGroups };
+      }
+
+      // Clean Wiki sights gallery
+      function isValidSightPage(p, excludeTitleKey) {
+        if (!p || p.missing) return false;
+        const thumb = safeUrl(p.thumbnail?.source || '');
+        if (!thumb || BAD_IMAGE_PATTERNS.test(thumb)) return false;
+        if (normalizeKey(p.title) === excludeTitleKey) return false;
+        if (BAD_SIGHT_TITLES.test(p.title)) return false;
+        const desc = `${p.description || ''} ${p.extract || ''}`;
+        if (/may refer to|dəqiqləşdirmə|disambiguation/i.test(desc)) return false;
+        return true;
+      }
+      function mapWikiSightPage(p, lang, cityLabel) {
+        const descText = (p.description && p.description.length > 10)
+          ? p.description
+          : truncateText(p.extract || `${cityLabel} yaxınlığında yerləşən maraqlı məkan.`, 125);
+        return {
+          title: p.title,
+          url: safeUrl(p.thumbnail.source),
+          desc: descText,
+          author: 'Wikimedia Commons',
+          authorUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}`,
+          sourceUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}`,
+          sourceLabel: lang === 'az' ? 'Wikipedia AZ' : 'Wikipedia EN',
+          lang
+        };
+      }
+      async function fetchWikiSights({ lang, title, coords, isCountry, cityLabel, signal }) {
+        const excludeKey = normalizeKey(title);
+        const preferred = [];
+        const secondary = [];
+        const seenTitles = new Set();
+        const seenUrls = new Set();
+
+        const collectPages = (pages, targetLang) => {
+          for (const p of (pages || [])) {
+            if (!isValidSightPage(p, excludeKey)) continue;
+            const tKey = normalizeKey(p.title);
+            const uKey = safeUrl(p.thumbnail.source);
+            if (seenTitles.has(tKey) || seenUrls.has(uKey)) continue;
+            seenTitles.add(tKey);
+            seenUrls.add(uKey);
+            const item = mapWikiSightPage(p, targetLang, cityLabel);
+            const checkTxt = `${p.title} ${p.description || ''} ${p.extract || ''}`;
+            if (NON_SIGHT_WORDS.test(checkTxt)) secondary.push(item);
+            else preferred.push(item);
+          }
+        };
+
+        if (coords && typeof coords.lat === 'number' && typeof coords.lon === 'number' && !isCountry) {
+          try {
+            const geoUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${coords.lat}|${coords.lon}&ggsradius=15000&ggslimit=20&prop=pageimages|extracts|description&exintro=1&exlimit=20&exchars=160&explaintext=1&piprop=thumbnail&pithumbsize=640&pilimit=20&format=json&formatversion=2&origin=*`;
+            const data = await fetchJSON(geoUrl, { signal });
+            collectPages(data?.query?.pages, lang);
+          } catch (err) {
+            if (err.name === 'AbortError') throw err;
+          }
+        }
+        if (preferred.length < 6) {
+          try {
+            const term = lang === 'az'
+              ? `"${title}" (muzey OR saray OR məscid OR qala OR park OR meydan OR abidə OR kilsə)`
+              : `"${title}" (landmark OR museum OR palace OR cathedral OR mosque OR temple OR castle OR tower OR square OR monument)`;
+            const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrsearch=${encodeURIComponent(term)}&gsrlimit=20&prop=pageimages|extracts|description&exintro=1&exlimit=20&exchars=160&explaintext=1&piprop=thumbnail&pithumbsize=640&pilimit=20&format=json&formatversion=2&origin=*`;
+            const data = await fetchJSON(searchUrl, { signal });
+            collectPages(data?.query?.pages, lang);
+          } catch (err) {
+            if (err.name === 'AbortError') throw err;
+          }
+        }
+        return [...preferred, ...secondary].slice(0, 6);
+      }
+
+      // Unsplash API
+      async function fetchUnsplashPhotos(searchTerm, key, perPage = 7, signal = null) {
+        if (!key) return { photos: [], error: 'no_key' };
+        try {
+          const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(searchTerm)}&per_page=${perPage}&orientation=landscape`;
+          const data = await fetchJSON(url, {
+            headers: { Authorization: `Client-ID ${key}`, 'Accept-Version': 'v1' },
+            signal
+          });
+          const photos = (data?.results || [])
+            .filter(p => p?.urls?.regular)
+            .map(p => ({
+              title: p.alt_description
+                ? p.alt_description.charAt(0).toUpperCase() + p.alt_description.slice(1)
+                : searchTerm,
+              url: safeUrl(p.urls.regular),
+              desc: p.description ? truncateText(p.description, 120) : `Foto: ${p.user?.name || 'Unsplash'}`,
+              author: p.user?.name || 'Unsplash',
+              authorUrl: safeUrl(`${p.user?.links?.html || 'https://unsplash.com'}?utm_source=SecretCity&utm_medium=referral`),
+              sourceUrl: safeUrl(`${p.links?.html || 'https://unsplash.com'}?utm_source=SecretCity&utm_medium=referral`),
+              sourceLabel: 'Unsplash',
+              lang: 'en'
+            }))
+            .filter(p => p.url);
+          return { photos, error: null };
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          if (err.status === 401) return { photos: [], error: 'invalid_key' };
+          if (err.status === 403) return { photos: [], error: 'rate_limited' };
+          return { photos: [], error: 'network' };
+        }
+      }
+
+      // Main Search Workflow
       async function searchDestination(rawQuery) {
-        const query = rawQuery.trim();
-        if (!query) return showToast('Zəhmət olmasa şəhər və ya ölkə adı yazın.');
+        const query = String(rawQuery || '').trim();
+        if (!query) {
+          showToast('Zəhmət olmasa şəhər və ya ölkə adı yazın.');
+          document.getElementById('searchInput').focus();
+          return;
+        }
+
+        if (state.activeController) state.activeController.abort();
+        const controller = new AbortController();
+        state.activeController = controller;
+        const reqId = ++state.searchRequestId;
+        const { signal } = controller;
 
         const section = document.getElementById('resultsSection');
         const content = document.getElementById('resultsContent');
+        const heading = document.getElementById('resultsHeading');
+        const subheading = document.getElementById('resultsSubheading');
+
         document.getElementById('searchInput').value = query;
         section.classList.add('visible');
-        document.getElementById('resultsHeading').textContent = `"${query}" axtarılır...`;
-        content.innerHTML = `<div class="state-card"><div class="spinner"></div><h3>Məlumatlar toplanır...</h3></div>`;
+        heading.textContent = `"${query}" axtarılır…`;
+        subheading.textContent = 'Wikipedia, Wikidata və Wikimedia Commons mənbələrindən ətraflı məlumatlar toplanır.';
+        content.innerHTML = `
+          <div class="state-card">
+            <div class="spinner"></div>
+            <h3>Məlumatlar dərindən toplanır…</h3>
+            <p style="color:var(--navy-muted); margin-top:6px;">Tarix, mədəniyyət, yerli mətbəx, maraqlı faktlar və fotolar hazırlanır.</p>
+          </div>
+        `;
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
         try {
-          let lang = 'az';
-          let title = await wikiSearch('az', query);
-          let summary = title ? await wikiSummary('az', title) : null;
-          if (!summary || summary.type === 'disambiguation') {
-            const enTitle = await wikiSearch('en', query);
-            const enSum = enTitle ? await wikiSummary('en', enTitle) : null;
-            if (enSum) { lang = 'en'; title = enTitle; summary = enSum; }
+          // 1. Find primary Wikipedia page (AZ first, EN fallback)
+          let primaryLang = 'az';
+          let primaryMatch = await findBestWikiPage('az', query, signal);
+          if (reqId !== state.searchRequestId) return;
+
+          if (!primaryMatch) {
+            primaryLang = 'en';
+            primaryMatch = await findBestWikiPage('en', query, signal);
+            if (reqId !== state.searchRequestId) return;
           }
-          if (!summary) {
-            document.getElementById('resultsHeading').textContent = 'Məkan tapılmadı';
-            content.innerHTML = `<div class="state-card"><h3>"${escapeHTML(query)}" üçün nəticə tapılmadı</h3><p style="color:var(--navy-muted);margin-top:8px;">Başqa yazılışla və ya ingilis adı ilə yenidən cəhd edin.</p></div>`;
+
+          if (!primaryMatch) {
+            heading.textContent = 'Məkan tapılmadı';
+            subheading.textContent = 'Wikipedia bazasında bu adla uyğun səhifə aşkar edilmədi.';
+            content.innerHTML = `
+              <div class="state-card">
+                <div style="font-size:2.4rem; margin-bottom:10px;">🗺️</div>
+                <h3>"${escapeHTML(query)}" üçün nəticə tapılmadı</h3>
+                <p style="color:var(--navy-muted); margin:8px 0 18px;">Şəhər və ya ölkənin ingilis yazılışını (məs: <em>Kyoto, Florence, Chefchaouen</em>) yoxlayın.</p>
+                <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft" data-retry-city="Bakı">Bakı</button>
+                  <button type="button" class="btn btn-soft" data-retry-city="Kioto">Kioto</button>
+                  <button type="button" class="btn btn-soft" data-retry-city="Roma">Roma</button>
+                </div>
+              </div>
+            `;
+            content.querySelectorAll('[data-retry-city]').forEach(b => b.addEventListener('click', () => searchDestination(b.dataset.retryCity)));
             return;
           }
 
-          const [azExtract, unsplashPhotos] = await Promise.all([
-            lang === 'az' ? wikiExtract('az', title) : Promise.resolve(''),
-            fetchUnsplashPhotos(query, 7)
+          const primarySummary = primaryMatch.summary;
+          const targetLang = primaryLang === 'az' ? 'en' : 'az';
+
+          // 2. Fetch full primary article + exact langlink + Wikidata Q-id in ONE call
+          const primaryFull = await fetchWikiPageFull(primaryLang, primaryMatch.title, targetLang, signal);
+          if (reqId !== state.searchRequestId) return;
+
+          let azTitle = primaryLang === 'az' ? primaryFull.title : primaryFull.langlink;
+          let enTitle = primaryLang === 'en' ? primaryFull.title : primaryFull.langlink;
+          let azExtract = primaryLang === 'az' ? primaryFull.extract : '';
+          let enExtract = primaryLang === 'en' ? primaryFull.extract : '';
+          let qid = primaryFull.qid;
+
+          if (!enTitle && primaryLang === 'az') {
+            const fallbackEn = await findBestWikiPage('en', query, signal);
+            if (fallbackEn) enTitle = fallbackEn.title;
+          }
+          if (reqId !== state.searchRequestId) return;
+
+          // 3. Parallel fetch: counterpart extract, EN summary (for coords), Wikidata KPIs, Unsplash
+          const [counterpartFull, enSummary, wikidata, unsplashResult] = await Promise.all([
+            primaryLang === 'az'
+              ? (enTitle ? fetchWikiPageFull('en', enTitle, null, signal) : Promise.resolve({ extract: '', qid: null }))
+              : (azTitle ? fetchWikiPageFull('az', azTitle, null, signal) : Promise.resolve({ extract: '', qid: null })),
+            primaryLang === 'en' ? Promise.resolve(primarySummary) : (enTitle ? wikiSummary('en', enTitle, signal) : Promise.resolve(null)),
+            fetchWikidataFacts(qid, signal),
+            fetchUnsplashPhotos(enTitle || primaryFull.title, state.unsplashKey, 7, signal)
           ]);
+          if (reqId !== state.searchRequestId) return;
 
-          // Also fetch English extract as fallback for missing sections
-          let enExtract = '';
-          let enTitleForFallback = lang === 'en' ? title : await wikiSearch('en', query);
-          if (enTitleForFallback) {
-            enExtract = await wikiExtract('en', enTitleForFallback);
+          if (primaryLang === 'az') enExtract = counterpartFull.extract || '';
+          else azExtract = counterpartFull.extract || '';
+
+          // Fallback Wikidata fetch if primary wiki lacked Q-id
+          const finalWikidata = (!wikidata.kpis.length && counterpartFull.qid && counterpartFull.qid !== qid)
+            ? await fetchWikidataFacts(counterpartFull.qid, signal)
+            : wikidata;
+          if (reqId !== state.searchRequestId) return;
+
+          const coords = primarySummary.coordinates || enSummary?.coordinates || null;
+          const isCountry = isCountryArticle(primarySummary) || isCountryArticle(enSummary);
+
+          if (state.unsplashKey && unsplashResult.error === 'invalid_key') {
+            showToast('Unsplash açarı yanlışdır (401) — Wikimedia fotoları göstərilir.');
+          } else if (state.unsplashKey && unsplashResult.error === 'rate_limited') {
+            showToast('Unsplash saatlıq limiti dolub — Wikimedia fotoları göstərilir.');
           }
 
-          const azKeywords = {
-            facts: ['əhali', 'sahə', 'iqlim', 'paytaxt', 'yerləşir', 'hündürlük'],
-            history: ['tarix', 'qədim', 'əsr', 'imperiy', 'sülalə', 'işğal', 'krallıq'],
-            culture: ['mədəniyyət', 'incəsənət', 'musiqi', 'memarlıq', 'muzey', 'festival', 'teatr'],
-            food: ['mətbəx', 'kulinariya', 'qastronomi', 'yeməklər', 'xörək', 'şirniyyat', 'təam', 'restoran']
-          };
-          const enKeywords = {
-            facts: ['population', 'climate', 'capital', 'located', 'elevation'],
-            history: ['history', 'ancient', 'century', 'empire', 'founded', 'medieval'],
-            culture: ['culture', 'art', 'music', 'architecture', 'museum', 'festival', 'theatre'],
-            food: ['cuisine', 'gastronomy', 'culinary', 'traditional dish', 'local food', 'specialty']
-          };
+          // 4. Parse ALL heading levels (==, ===, ====)
+          const azNodes = parseWikiNodes(azExtract);
+          const enNodes = parseWikiNodes(enExtract);
 
-          function pickSection(key) {
-            const az = splitParas(azExtract, azKeywords[key]);
-            if (az.length) return { paras: az, lang: 'az' };
-            const en = splitParas(enExtract, enKeywords[key]);
-            if (en.length) return { paras: en, lang: 'en' };
-            return { paras: [], lang };
+          // ---- OVERVIEW ----
+          const azIntro = azNodes.find(n => n.heading === '__intro__')?.paragraphs || [];
+          const enIntro = enNodes.find(n => n.heading === '__intro__')?.paragraphs || [];
+          const overviewAzChars = azIntro.join(' ').length;
+          const overviewLang = (azIntro.length && overviewAzChars >= 350) ? 'az' : (enIntro.length ? 'en' : primaryLang);
+          const overviewParas = (overviewLang === 'az' ? azIntro : (enIntro.length ? enIntro : azIntro)).slice(0, 6);
+          const overviewUrl = safeUrl(
+            overviewLang === 'az'
+              ? (primaryLang === 'az' ? primarySummary.content_urls?.desktop?.page : `https://az.wikipedia.org/wiki/${encodeURIComponent((azTitle || primaryFull.title).replace(/ /g, '_'))}`)
+              : (enSummary?.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent((enTitle || primaryFull.title).replace(/ /g, '_'))}`)
+          );
+
+          // ---- HISTORY ----
+          const azHist = collectSectionGroups(azNodes, SECTION_PATTERNS.history, { maxGroups: 6, maxParasPerGroup: 3, maxTotalChars: 3800 });
+          const enHist = collectSectionGroups(enNodes, SECTION_PATTERNS.history, { maxGroups: 7, maxParasPerGroup: 3, maxTotalChars: 4200 });
+          let historySection = { groups: [], lang: 'az', sourceTitle: primaryFull.title, sourceUrl: overviewUrl, dedicated: false };
+
+          if (azHist.totalChars >= 700) {
+            historySection = {
+              groups: azHist.groups,
+              lang: 'az',
+              sourceTitle: azTitle || primaryFull.title,
+              sourceUrl: safeUrl(`https://az.wikipedia.org/wiki/${encodeURIComponent((azTitle || primaryFull.title).replace(/ /g, '_'))}`),
+              dedicated: false
+            };
+          } else if (enHist.totalChars >= 700) {
+            historySection = {
+              groups: enHist.groups,
+              lang: 'en',
+              sourceTitle: enTitle || primaryFull.title,
+              sourceUrl: safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent((enTitle || primaryFull.title).replace(/ /g, '_'))}`),
+              dedicated: false
+            };
           }
 
-          const heroPhoto = unsplashPhotos[0] || null;
-          let sights = unsplashPhotos.slice(1, 7);
-          if (sights.length < 6) {
-            const fallbackSights = await fetchWikiSightsFallback('en', query);
-            sights = [...sights, ...fallbackSights].slice(0, 6);
+          // ---- CULTURE ----
+          const azCult = collectSectionGroups(azNodes, SECTION_PATTERNS.culture, { maxGroups: 6, maxParasPerGroup: 2, maxTotalChars: 3400 });
+          const enCult = collectSectionGroups(enNodes, SECTION_PATTERNS.culture, { maxGroups: 7, maxParasPerGroup: 2, maxTotalChars: 3800 });
+          let cultureSection = { groups: [], lang: 'az', sourceTitle: primaryFull.title, sourceUrl: overviewUrl, dedicated: false };
+
+          if (azCult.totalChars >= 650) {
+            cultureSection = {
+              groups: azCult.groups,
+              lang: 'az',
+              sourceTitle: azTitle || primaryFull.title,
+              sourceUrl: safeUrl(`https://az.wikipedia.org/wiki/${encodeURIComponent((azTitle || primaryFull.title).replace(/ /g, '_'))}`),
+              dedicated: false
+            };
+          } else if (enCult.totalChars >= 650) {
+            cultureSection = {
+              groups: enCult.groups,
+              lang: 'en',
+              sourceTitle: enTitle || primaryFull.title,
+              sourceUrl: safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent((enTitle || primaryFull.title).replace(/ /g, '_'))}`),
+              dedicated: false
+            };
           }
+
+          // ---- CUISINE ----
+          const azFood = collectSectionGroups(azNodes, SECTION_PATTERNS.cuisine, { maxGroups: 4, maxParasPerGroup: 3, maxTotalChars: 2600 });
+          const enFood = collectSectionGroups(enNodes, SECTION_PATTERNS.cuisine, { maxGroups: 4, maxParasPerGroup: 3, maxTotalChars: 2800 });
+          let foodSection = { groups: [], lang: 'az', sourceTitle: '', sourceUrl: '', note: '' };
+
+          // 5. Fetch dedicated sub-articles in parallel if History / Culture / Cuisine are too short
+          const extraTasks = [];
+          const needHistorySub = historySection.groups.length === 0 || (azHist.totalChars < 700 && enHist.totalChars < 700);
+          const needCultureSub = cultureSection.groups.length === 0 || (azCult.totalChars < 650 && enCult.totalChars < 650);
+          const needFoodSub = azFood.totalChars < 450 && enFood.totalChars < 450;
+
+          if (needHistorySub) {
+            extraTasks.push(
+              (async () => {
+                const azSub = azTitle ? await fetchSubArticle('az', [`${azTitle} tarixi`], /tarix/i, 500, signal) : null;
+                if (azSub) return { type: 'history', sub: azSub };
+                const enSub = enTitle ? await fetchSubArticle('en', [`History of ${enTitle}`], /history of/i, 600, signal) : null;
+                return { type: 'history', sub: enSub };
+              })()
+            );
+          }
+          if (needCultureSub) {
+            extraTasks.push(
+              (async () => {
+                const azSub = azTitle ? await fetchSubArticle('az', [`${azTitle} mədəniyyəti`], /mədəniyyət/i, 500, signal) : null;
+                if (azSub) return { type: 'culture', sub: azSub };
+                const enSub = enTitle ? await fetchSubArticle('en', [`Culture of ${enTitle}`], /culture of/i, 600, signal) : null;
+                return { type: 'culture', sub: enSub };
+              })()
+            );
+          }
+          if (needFoodSub) {
+            extraTasks.push(
+              (async () => {
+                const azQueries = [
+                  azTitle ? `${azTitle} mətbəxi` : '',
+                  finalWikidata.countryAz ? `${finalWikidata.countryAz} mətbəxi` : ''
+                ].filter(Boolean);
+                const azSub = azQueries.length ? await fetchSubArticle('az', azQueries, /mətbəx|kulinariya/i, 450, signal) : null;
+                if (azSub) return { type: 'food', sub: azSub };
+
+                const enQueries = [
+                  enTitle ? `${enTitle} cuisine` : '',
+                  finalWikidata.countryEn ? `${finalWikidata.countryEn} cuisine` : ''
+                ].filter(Boolean);
+                const enSub = enQueries.length ? await fetchSubArticle('en', enQueries, /cuisine|gastronomy|food/i, 500, signal) : null;
+                return { type: 'food', sub: enSub };
+              })()
+            );
+          }
+
+          // Also fetch Wikimedia sights gallery in parallel
+          const sightLang = (enTitle && coords) ? 'en' : primaryLang;
+          const sightTarget = (sightLang === 'en' && enTitle) ? enTitle : primaryFull.title;
+
+          const [extraResults, wikiSightsInitial] = await Promise.all([
+            Promise.all(extraTasks),
+            fetchWikiSights({ lang: sightLang, title: sightTarget, coords, isCountry, cityLabel: primaryFull.title, signal })
+          ]);
+          if (reqId !== state.searchRequestId) return;
+
+          for (const res of extraResults) {
+            if (!res?.sub) continue;
+            const parsed = parseWikiNodes(res.sub.extract);
+            const collected = collectSubArticleOverviewGroups(parsed, { maxGroups: 6, maxParasPerGroup: 3, maxTotalChars: 3800 });
+            if (!collected.groups.length) continue;
+
+            if (res.type === 'history') {
+              historySection = {
+                groups: collected.groups,
+                lang: res.sub.lang,
+                sourceTitle: res.sub.title,
+                sourceUrl: res.sub.url,
+                dedicated: true
+              };
+            } else if (res.type === 'culture') {
+              cultureSection = {
+                groups: collected.groups,
+                lang: res.sub.lang,
+                sourceTitle: res.sub.title,
+                sourceUrl: res.sub.url,
+                dedicated: true
+              };
+            } else if (res.type === 'food') {
+              const isCountryLevel = finalWikidata.countryEn && normalizeKey(res.sub.title).includes(normalizeKey(finalWikidata.countryEn)) ||
+                (finalWikidata.countryAz && normalizeKey(res.sub.title).includes(normalizeKey(finalWikidata.countryAz)));
+              const cityPart = enFood.groups.length ? enFood.groups.slice(0, 2) : (azFood.groups.length ? azFood.groups.slice(0, 2) : []);
+              foodSection = {
+                groups: [...cityPart, ...collected.groups].slice(0, 6),
+                lang: res.sub.lang,
+                sourceTitle: res.sub.title,
+                sourceUrl: res.sub.url,
+                note: cityPart.length
+                  ? `${primaryFull.title} mətbəx məlumatı ilə yanaşı “${res.sub.title}” məqaləsindən ətraflı məzmun əlavə edildi.`
+                  : (isCountryLevel
+                    ? `${primaryFull.title} məqaləsində ayrıca mətbəx bölməsi olmadığı üçün bağlı olduğu ölkə/region mətbəxi (“${res.sub.title}”) göstərilir.`
+                    : `Məlumat birbaşa “${res.sub.title}” məqaləsindən gətirildi.`)
+              };
+            }
+          }
+
+          // Fill food fallback from city sections if no dedicated sub-article matched
+          if (!foodSection.groups.length) {
+            if (azFood.groups.length) {
+              foodSection = {
+                groups: azFood.groups,
+                lang: 'az',
+                sourceTitle: azTitle || primaryFull.title,
+                sourceUrl: safeUrl(`https://az.wikipedia.org/wiki/${encodeURIComponent((azTitle || primaryFull.title).replace(/ /g, '_'))}`),
+                note: ''
+              };
+            } else if (enFood.groups.length) {
+              foodSection = {
+                groups: enFood.groups,
+                lang: 'en',
+                sourceTitle: enTitle || primaryFull.title,
+                sourceUrl: safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent((enTitle || primaryFull.title).replace(/ /g, '_'))}`),
+                note: ''
+              };
+            }
+          }
+
+          // Final fallback if history/culture still empty
+          if (!historySection.groups.length && (azHist.groups.length || enHist.groups.length)) {
+            const pick = azHist.groups.length ? { g: azHist.groups, l: 'az', t: azTitle || primaryFull.title } : { g: enHist.groups, l: 'en', t: enTitle || primaryFull.title };
+            historySection = { groups: pick.g, lang: pick.l, sourceTitle: pick.t, sourceUrl: safeUrl(`https://${pick.l}.wikipedia.org/wiki/${encodeURIComponent(pick.t.replace(/ /g, '_'))}`), dedicated: false };
+          }
+          if (!cultureSection.groups.length && (azCult.groups.length || enCult.groups.length)) {
+            const pick = azCult.groups.length ? { g: azCult.groups, l: 'az', t: azTitle || primaryFull.title } : { g: enCult.groups, l: 'en', t: enTitle || primaryFull.title };
+            cultureSection = { groups: pick.g, lang: pick.l, sourceTitle: pick.t, sourceUrl: safeUrl(`https://${pick.l}.wikipedia.org/wiki/${encodeURIComponent(pick.t.replace(/ /g, '_'))}`), dedicated: false };
+          }
+
+          // Top up sights gallery if needed
+          let wikiSights = wikiSightsInitial;
+          if (wikiSights.length < 6 && azTitle && sightLang !== 'az') {
+            const extraAz = await fetchWikiSights({ lang: 'az', title: azTitle, coords, isCountry, cityLabel: primaryFull.title, signal });
+            if (reqId !== state.searchRequestId) return;
+            const seen = new Set(wikiSights.map(s => normalizeKey(s.title)));
+            for (const s of extraAz) {
+              if (!seen.has(normalizeKey(s.title)) && wikiSights.length < 6) {
+                wikiSights.push(s);
+                seen.add(normalizeKey(s.title));
+              }
+            }
+          }
+
+          // Build rich Interesting Facts tab
+          const interestingFacts = buildInterestingFacts({
+            azNodes,
+            enNodes,
+            wikidata: finalWikidata,
+            cityTitle: primaryFull.title
+          });
+
+          // Combine KPI list with coordinates & international name
+          const quickFacts = [...finalWikidata.kpis];
+          if (enTitle && normalizeKey(enTitle) !== normalizeKey(primaryFull.title)) {
+            quickFacts.push({ label: 'Beynəlxalq ad', value: enTitle });
+          }
+          if (coords && typeof coords.lat === 'number' && typeof coords.lon === 'number') {
+            quickFacts.push({ label: 'Koordinatlar', value: `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}` });
+          }
+
+          const unsplashHero = unsplashResult.photos[0] || null;
+          const unsplashGallery = unsplashResult.photos.slice(1, 7);
+          const fallbackWikiImg = safeUrl(
+            primarySummary.originalimage?.source ||
+            primarySummary.thumbnail?.source ||
+            enSummary?.originalimage?.source ||
+            enSummary?.thumbnail?.source ||
+            wikiSights[0]?.url ||
+            ''
+          );
+
+          const heroImage = unsplashHero ? unsplashHero.url : fallbackWikiImg;
+          const heroSourceType = unsplashHero ? 'unsplash' : (fallbackWikiImg ? 'wiki' : 'none');
+
+          const sourceUrl = safeUrl(
+            primarySummary.content_urls?.desktop?.page ||
+            `https://${primaryLang}.wikipedia.org/wiki/${encodeURIComponent(primaryFull.title.replace(/ /g, '_'))}`
+          );
 
           state.currentPlace = {
-            title: summary.title,
-            description: summary.extract || '',
-            image: heroPhoto ? heroPhoto.url : (summary.originalimage?.source || summary.thumbnail?.source || (sights[0]?.url || '')),
-            heroCredit: heroPhoto ? `Foto: <a href="${heroPhoto.authorUrl}" target="_blank" rel="noopener noreferrer">${escapeHTML(heroPhoto.author)}</a> — <a href="${heroPhoto.sourceUrl}" target="_blank" rel="noopener noreferrer">Unsplash</a>` : '',
-            lang,
-            sourceUrl: summary.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,
+            title: primaryFull.title,
+            enTitle,
+            subtitle: primarySummary.description || enSummary?.description || '',
+            description: primarySummary.extract || enSummary?.extract || 'Bu məkan üçün qısa təsvir mövcud deyil.',
+            image: heroImage,
+            heroSourceType,
+            heroUnsplash: unsplashHero,
+            coords,
+            lang: primaryLang,
+            fallbackToEn: primaryLang === 'en',
+            sourceUrl,
+            quickFacts,
+            wikidata: finalWikidata,
             sections: {
-              overview: { text: summary.extract || '', lang },
-              facts: pickSection('facts'),
-              history: pickSection('history'),
-              culture: pickSection('culture'),
-              food: pickSection('food')
+              overview: { paras: overviewParas, lang: overviewLang, sourceUrl: overviewUrl || sourceUrl },
+              facts: interestingFacts,
+              history: historySection,
+              culture: cultureSection,
+              food: foodSection
             },
-            sights
+            wikiSights,
+            unsplashGallery
           };
+
           state.activeTab = 'overview';
+          state.galleryMode = wikiSights.length ? 'sights' : (unsplashGallery.length ? 'unsplash' : 'sights');
           renderResults();
-        } catch {
-          document.getElementById('resultsHeading').textContent = 'Şəbəkə xətası';
-          content.innerHTML = `<div class="state-card"><h3>Məlumatları yükləmək mümkün olmadı.</h3><p style="color:var(--navy-muted);margin-top:8px;">İnternet bağlantınızı yoxlayıb yenidən cəhd edin.</p></div>`;
+        } catch (err) {
+          if (err.name === 'AbortError' && reqId !== state.searchRequestId) return;
+          const isTimeout = err.name === 'AbortError';
+          heading.textContent = isTimeout ? 'Sorğu vaxtı bitdi' : 'Şəbəkə xətası';
+          subheading.textContent = 'İnternet bağlantısı və ya server cavabı gecikdi.';
+          content.innerHTML = `
+            <div class="state-card">
+              <div style="font-size:2.4rem; margin-bottom:10px;">⚠️</div>
+              <h3>${isTimeout ? 'Server çox gec cavab verdi' : 'Məlumatları yükləmək mümkün olmadı'}</h3>
+              <p style="color:var(--navy-muted); margin:8px 0 18px;">İnternet bağlantınızı yoxlayın və yenidən cəhd edin.</p>
+              <button type="button" class="btn btn-primary" id="retrySearchBtn">Yenidən yoxla</button>
+            </div>
+          `;
+          document.getElementById('retrySearchBtn').addEventListener('click', () => searchDestination(query));
         }
       }
 
       function renderResults() {
         const p = state.currentPlace;
+        if (!p) return;
+
         document.getElementById('resultsHeading').textContent = p.title;
-        const galleryHTML = p.sights.length
-          ? `<div class="gallery-grid">${p.sights.map(s => `
-              <article class="sight-card">
-                <div class="sight-img-wrap">
-                  <img src="${escapeHTML(s.url)}" alt="${escapeHTML(s.title)}" loading="lazy" />
-                </div>
-                <div class="sight-body">
-                  <h4 class="sight-title">${escapeHTML(s.title)}</h4>
-                  <p class="sight-desc">${escapeHTML(s.desc)}</p>
-                  <div class="sight-footer">
-                    <span>Foto: <a href="${escapeHTML(s.authorUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHTML(s.author)}</a></span>
-                    <a href="${escapeHTML(s.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);font-weight:600;">${escapeHTML(s.sourceLabel)} ↗</a>
-                  </div>
-                </div>
-              </article>`).join('')}</div>`
-          : `<div class="state-card"><p>Bu məkan üçün foto qalereya tapılmadı.</p></div>`;
+        document.getElementById('resultsSubheading').textContent = p.fallbackToEn
+          ? 'Azərbaycan Wikipedia-da uyğun məqalə tapılmadığı üçün İngilis Wikipedia və Wikidata mənbələrindən istifadə edildi.'
+          : 'Məlumatlar Azərbaycan Wikipedia və Wikidata bazasından toplanıb; ətraflı məzmun üçün çatışmayan bölmələr EN mənbəsi ilə zənginləşdirilib.';
+
+        let creditHTML = '';
+        if (p.heroSourceType === 'unsplash' && p.heroUnsplash) {
+          creditHTML = `<div class="photo-credit">Foto: <a href="${escapeHTML(p.heroUnsplash.authorUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.heroUnsplash.author)}</a> — <a href="${escapeHTML(p.heroUnsplash.sourceUrl)}" target="_blank" rel="noopener noreferrer">Unsplash</a></div>`;
+        } else if (p.heroSourceType === 'wiki' && p.sourceUrl) {
+          creditHTML = `<div class="photo-credit">Foto: <a href="${escapeHTML(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia / Wikimedia</a></div>`;
+        }
+
+        const mapUrl = p.coords
+          ? safeUrl(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.coords.lat + ',' + p.coords.lon)}`)
+          : '';
+
+        const hasBothGalleries = p.wikiSights.length > 0 && p.unsplashGallery.length > 0;
+        const galleryToggleHTML = hasBothGalleries ? `
+          <div class="gallery-toggle" role="tablist" aria-label="Qalereya mənbəyi">
+            <button type="button" class="tab-btn ${state.galleryMode === 'sights' ? 'active' : ''}" data-gallery-mode="sights">Görməli yerlər (${p.wikiSights.length})</button>
+            <button type="button" class="tab-btn ${state.galleryMode === 'unsplash' ? 'active' : ''}" data-gallery-mode="unsplash">HD Fotolar — Unsplash (${p.unsplashGallery.length})</button>
+          </div>` : '';
 
         document.getElementById('resultsContent').innerHTML = `
           <div class="result-hero">
             <div class="result-hero-media">
-              ${p.image ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.title)}" />` : ''}
-              ${p.heroCredit ? `<div class="photo-credit">${p.heroCredit}</div>` : ''}
+              ${p.image
+                ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.title)}" />`
+                : `<img src="${FALLBACK_IMG_SVG}" alt="Şəkil mövcud deyil" />`}
+              ${creditHTML}
             </div>
             <div class="result-hero-body">
-              <span class="lang-badge ${p.lang === 'az' ? 'az' : ''}">${p.lang === 'az' ? 'Azərbaycan Wikipedia' : 'İngilis Wikipedia (EN)'}</span>
+              <div class="badges-row">
+                <span class="lang-badge ${p.lang === 'az' ? 'az' : ''}">${p.lang === 'az' ? 'Azərbaycan Wikipedia' : 'İngilis Wikipedia (EN)'}</span>
+                ${p.quickFacts.length ? '<span class="lang-badge neutral">Wikidata aktiv</span>' : ''}
+                ${p.heroSourceType === 'unsplash' ? '<span class="lang-badge neutral">Unsplash HD foto</span>' : ''}
+              </div>
               <h3 class="result-title">${escapeHTML(p.title)}</h3>
+              ${p.subtitle ? `<div class="result-subtitle">${escapeHTML(p.subtitle)}</div>` : ''}
               <p class="result-summary">${escapeHTML(p.description)}</p>
               <div class="result-actions">
                 <button type="button" class="btn btn-primary" id="resultFavBtn">${isFavorite(p.title) ? '♥ Seçilmişlərdədir' : '♡ Seçilmişlərə əlavə et'}</button>
                 <button type="button" class="btn btn-outline" id="resultTripBtn">${isInTrip(p.title) ? '✓ Səyahətimdədir' : '+ Səyahətimə əlavə et'}</button>
               </div>
-              <a class="source-link" href="${escapeHTML(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">Tam Wikipedia məqaləsi ↗</a>
+              <div class="result-links">
+                ${p.sourceUrl ? `<a class="source-link" href="${escapeHTML(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia məqaləsi ↗</a>` : ''}
+                ${mapUrl ? `<a class="source-link" href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener noreferrer">Xəritədə bax ↗</a>` : ''}
+              </div>
             </div>
           </div>
-          <div class="info-tabs" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="overview">Ümumi baxış</button>
-            <button type="button" class="tab-btn" data-tab="facts">Maraqlı faktlar</button>
-            <button type="button" class="tab-btn" data-tab="history">Tarix</button>
-            <button type="button" class="tab-btn" data-tab="culture">Mədəniyyət</button>
-            <button type="button" class="tab-btn" data-tab="food">Yerli mətbəx</button>
+
+          <div class="info-tabs" id="infoTabsBar" role="tablist" aria-label="Məkan bölmələri">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Ümumi baxış</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="facts">Maraqlı faktlar</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history">Tarix</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="culture">Mədəniyyət</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="food">Yerli mətbəx</button>
           </div>
-          <div class="info-panel" id="tabPanel"></div>
-          <div class="section-header" style="margin-top:12px;">
-            <h3 class="section-title" style="font-size:1.55rem;">Foto qalereya</h3>
+
+          <div class="info-panel" id="tabPanel" role="tabpanel"></div>
+
+          <div class="gallery-header">
+            <div>
+              <h3 class="section-title" style="font-size:1.55rem;" id="galleryHeading">Görməli yerlər qalereyası</h3>
+              <p class="section-subtitle" id="gallerySubheading">${escapeHTML(p.title)} və ətrafından real fotolar və qısa məlumatlar.</p>
+            </div>
+            ${galleryToggleHTML}
           </div>
-          ${galleryHTML}
+          <div id="galleryContainer"></div>
         `;
+
         document.getElementById('resultFavBtn').addEventListener('click', () => toggleFavorite(p.title, p.image, p.description));
         document.getElementById('resultTripBtn').addEventListener('click', () => toggleTrip(p.title, p.image, p.description));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.activeTab = btn.dataset.tab;
-          renderTab();
-        }));
+
+        document.querySelectorAll('#infoTabsBar .tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.querySelectorAll('[data-gallery-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.galleryMode = btn.dataset.galleryMode;
+            document.querySelectorAll('[data-gallery-mode]').forEach(b => {
+              b.classList.toggle('active', b.dataset.galleryMode === state.galleryMode);
+            });
+            renderGallery();
+          });
+        });
+
         renderTab();
+        renderGallery();
       }
+
+      function switchTab(tabKey, scrollToBar = false) {
+        state.activeTab = tabKey;
+        document.querySelectorAll('#infoTabsBar .tab-btn').forEach(b => {
+          const active = b.dataset.tab === tabKey;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderTab();
+        if (scrollToBar) {
+          document.getElementById('infoTabsBar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderSourceBar(sourceLabel, sourceUrl, isEn) {
+        const trans = isEn ? translateUrl(sourceUrl) : '';
+        return `
+          <div class="panel-source-bar">
+            <span>Mənbə: <strong>${escapeHTML(sourceLabel)}</strong></span>
+            <div class="panel-source-links">
+              ${trans ? `<a class="source-link" href="${escapeHTML(trans)}" target="_blank" rel="noopener noreferrer">AZ-a tərcümə ilə oxu ↗</a>` : ''}
+              ${sourceUrl ? `<a class="source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">Tam məqaləyə keç ↗</a>` : ''}
+            </div>
+          </div>`;
+      }
+
+      function renderQuickFactsHTML(p) {
+        if (!p.quickFacts.length) return '';
+        return `
+          <div class="quick-facts-grid">
+            ${p.quickFacts.map(f => `
+              <div class="quick-fact-item">
+                <div class="quick-fact-label">${escapeHTML(f.label)}</div>
+                <div class="quick-fact-value">${escapeHTML(f.value)}</div>
+              </div>`).join('')}
+          </div>`;
+      }
+
       function renderTab() {
         const panel = document.getElementById('tabPanel');
         const p = state.currentPlace;
         if (!panel || !p) return;
-        const labels = { overview: 'Ümumi baxış', facts: 'Maraqlı faktlar', history: 'Tarix', culture: 'Mədəniyyət', food: 'Yerli mətbəx' };
+
+        // 1. OVERVIEW
         if (state.activeTab === 'overview') {
-          const isEn = p.sections.overview.lang === 'en';
-          panel.innerHTML = `<h3>${labels.overview} ${isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>'}</h3><p>${escapeHTML(p.sections.overview.text)}</p>`;
+          const ov = p.sections.overview;
+          const isEn = ov.lang === 'en';
+          const nickHTML = p.wikidata.nicknames.length
+            ? `<div class="nickname-banner"><span>✨</span><div><strong>Tanınmış adı / ləqəbi:</strong> ${escapeHTML(p.wikidata.nicknames.join(' • '))}${p.wikidata.motto ? ` — <em>“${escapeHTML(p.wikidata.motto)}”</em>` : ''}</div></div>`
+            : '';
+
+          const parasHTML = ov.paras.length
+            ? ov.paras.map(t => `<p>${escapeHTML(t)}</p>`).join('')
+            : `<p>${escapeHTML(p.description)}</p>`;
+
+          panel.innerHTML = `
+            <div class="panel-header-row">
+              <h3 class="panel-title">🌍 Ümumi baxış ${isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>'}</h3>
+            </div>
+            ${nickHTML}
+            ${renderQuickFactsHTML(p)}
+            <div class="panel-prose">${parasHTML}</div>
+            <div class="overview-jump-grid">
+              <button type="button" class="overview-jump-card" data-jump-tab="facts">
+                <span class="overview-jump-title">✨ Maraqlı faktlar</span>
+                <span class="overview-jump-meta">${p.sections.facts.cards.length} seçilmiş fakt →</span>
+              </button>
+              <button type="button" class="overview-jump-card" data-jump-tab="history">
+                <span class="overview-jump-title">📜 Tarix</span>
+                <span class="overview-jump-meta">${p.sections.history.groups.length ? p.sections.history.groups.length + ' dövr / bölmə →' : 'Mənbəyə bax →'}</span>
+              </button>
+              <button type="button" class="overview-jump-card" data-jump-tab="culture">
+                <span class="overview-jump-title">🎭 Mədəniyyət</span>
+                <span class="overview-jump-meta">${p.sections.culture.groups.length ? p.sections.culture.groups.length + ' mövzu →' : 'Mənbəyə bax →'}</span>
+              </button>
+              <button type="button" class="overview-jump-card" data-jump-tab="food">
+                <span class="overview-jump-title">🍽️ Yerli mətbəx</span>
+                <span class="overview-jump-meta">${p.sections.food.groups.length ? (p.sections.food.sourceTitle ? truncateText(p.sections.food.sourceTitle, 22) + ' →' : 'Ətraflı →') : 'Mənbəyə bax →'}</span>
+              </button>
+            </div>
+            ${renderSourceBar(isEn ? `${p.enTitle || p.title} (Wikipedia EN)` : `${p.title} (Wikipedia AZ)`, ov.sourceUrl, isEn)}
+          `;
+          panel.querySelectorAll('[data-jump-tab]').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab, true));
+          });
           return;
         }
-        const sec = p.sections[state.activeTab];
-        const isEn = sec.lang === 'en';
-        panel.innerHTML = sec.paras && sec.paras.length
-          ? `<h3>${labels[state.activeTab]} ${isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>'}</h3>${sec.paras.map(t => `<p>${escapeHTML(t)}</p>`).join('')}`
-          : `<h3>${labels[state.activeTab]}</h3><p>Bu bölmə üçün Wikipedia məqaləsində ayrıca məlumat tapılmadı.</p>`;
+
+        // 2. INTERESTING FACTS (Rich cards + Deep narrative)
+        if (state.activeTab === 'facts') {
+          const f = p.sections.facts;
+          const hasEnCards = f.cards.some(c => c.lang === 'en') || f.deepGroups.some(g => g.lang === 'en');
+          const nickHTML = p.wikidata.nicknames.length
+            ? `<div class="nickname-banner"><span>🏷️</span><div><strong>${escapeHTML(p.title)}</strong> həmçinin <strong>“${escapeHTML(p.wikidata.nicknames.join('” / “'))}”</strong> adı ilə məşhurdur.</div></div>`
+            : '';
+
+          const cardsHTML = f.cards.length
+            ? `<div class="facts-grid">${f.cards.map((c, idx) => `
+                <article class="fact-card">
+                  <div class="fact-card-top">
+                    <span class="fact-cat">${c.icon} ${escapeHTML(c.label)}</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span class="lang-badge ${c.lang === 'az' ? 'az' : ''}" style="font-size:0.68rem; padding:2px 7px;">${c.lang === 'az' ? 'AZ' : 'EN'}</span>
+                      <span class="fact-num">${String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                  </div>
+                  <p class="fact-text">${escapeHTML(c.text)}</p>
+                </article>`).join('')}</div>`
+            : `<p class="panel-lead">Bu məkan üçün ayrıca seçilmiş maraqlı fakt cümlələri az tapıldı.</p>`;
+
+          const deepHTML = f.deepGroups.length
+            ? `
+              <div class="fact-deep-box">
+                <h4 class="fact-deep-title">📖 Ətraflı maraqlı məlumatlar və xüsusiyyətlər</h4>
+                <div class="panel-prose">
+                  ${f.deepGroups.map(g => `
+                    <div class="panel-subhead">
+                      <span>${escapeHTML(g.heading)}</span>
+                      <span class="lang-badge ${g.lang === 'az' ? 'az' : ''}" style="font-size:0.68rem; padding:2px 7px;">${g.lang === 'az' ? 'AZ' : 'EN'}</span>
+                    </div>
+                    ${g.paragraphs.map(t => `<p>${escapeHTML(t)}</p>`).join('')}
+                  `).join('')}
+                </div>
+              </div>`
+            : '';
+
+          const enRefUrl = p.enTitle ? safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent(p.enTitle.replace(/ /g, '_'))}`) : p.sourceUrl;
+          panel.innerHTML = `
+            <div class="panel-header-row">
+              <h3 class="panel-title">✨ Maraqlı faktlar (${f.cards.length})</h3>
+              <span class="lang-badge neutral">Wikipedia + Wikidata</span>
+            </div>
+            <p class="panel-lead">${escapeHTML(p.title)} haqqında ad mənşəyi, rekordlar, UNESCO irsi, qeyri-adi xüsusiyyətlər və ətraflı məlumatlar.</p>
+            ${nickHTML}
+            ${renderQuickFactsHTML(p)}
+            ${cardsHTML}
+            ${deepHTML}
+            ${renderSourceBar(hasEnCards ? `${p.title} (Wikipedia AZ/EN & Wikidata)` : `${p.title} (Wikipedia AZ & Wikidata)`, hasEnCards ? enRefUrl : p.sourceUrl, hasEnCards)}
+          `;
+          return;
+        }
+
+        // 3. HISTORY (Timeline design)
+        if (state.activeTab === 'history') {
+          const h = p.sections.history;
+          const isEn = h.lang === 'en';
+          const body = h.groups.length
+            ? `<div class="timeline-list">${h.groups.map(g => `
+                <article class="timeline-item">
+                  <h4>${escapeHTML(g.heading)}</h4>
+                  ${g.paragraphs.map(t => `<p>${escapeHTML(t)}</p>`).join('')}
+                </article>`).join('')}</div>`
+            : `<p class="panel-lead">Bu məkanın tarixi üçün Wikipedia-da ayrıca bölmə tapılmadı.</p>`;
+
+          panel.innerHTML = `
+            <div class="panel-header-row">
+              <h3 class="panel-title">📜 Tarix ${isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>'}</h3>
+              ${h.dedicated ? '<span class="lang-badge neutral">Xüsusi tarix məqaləsi</span>' : ''}
+            </div>
+            <p class="panel-lead">${escapeHTML(p.title)} şəhərinin formalaşma dövrləri və əsas tarixi mərhələləri.</p>
+            ${body}
+            ${renderSourceBar(`${h.sourceTitle || p.title} (Wikipedia ${h.lang.toUpperCase()})`, h.sourceUrl || p.sourceUrl, isEn)}
+          `;
+          return;
+        }
+
+        // 4. CULTURE (Icon cards)
+        if (state.activeTab === 'culture') {
+          const cu = p.sections.culture;
+          const isEn = cu.lang === 'en';
+          const gridClass = cu.groups.length === 1 ? 'rich-blocks-grid single' : 'rich-blocks-grid';
+          const body = cu.groups.length
+            ? `<div class="${gridClass}">${cu.groups.map((g, idx) => `
+                <article class="rich-block-card ${idx === 0 && cu.groups.length % 2 === 1 ? 'full-span' : ''}">
+                  <h4><span>${getCultureIcon(g.heading)}</span><span>${escapeHTML(g.heading)}</span></h4>
+                  ${g.paragraphs.map(t => `<p>${escapeHTML(t)}</p>`).join('')}
+                </article>`).join('')}</div>`
+            : `<p class="panel-lead">Bu məkanın mədəniyyəti üçün Wikipedia-da ayrıca bölmə tapılmadı.</p>`;
+
+          panel.innerHTML = `
+            <div class="panel-header-row">
+              <h3 class="panel-title">🎭 Mədəniyyət və həyat ${isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>'}</h3>
+              ${cu.dedicated ? '<span class="lang-badge neutral">Xüsusi mədəniyyət məqaləsi</span>' : ''}
+            </div>
+            <p class="panel-lead">Memarlıq, muzeylər, incəsənət, musiqi, teatr və yerli ənənələr (mətbəx ayrıca bölmədədir).</p>
+            ${body}
+            ${renderSourceBar(`${cu.sourceTitle || p.title} (Wikipedia ${cu.lang.toUpperCase()})`, cu.sourceUrl || p.sourceUrl, isEn)}
+          `;
+          return;
+        }
+
+        // 5. LOCAL CUISINE
+        if (state.activeTab === 'food') {
+          const fo = p.sections.food;
+          const isEn = fo.lang === 'en';
+          const noteHTML = fo.note ? `<div class="cuisine-note">🍽️ ${escapeHTML(fo.note)}</div>` : '';
+          const gridClass = fo.groups.length === 1 ? 'rich-blocks-grid single' : 'rich-blocks-grid';
+          const body = fo.groups.length
+            ? `<div class="${gridClass}">${fo.groups.map((g, idx) => `
+                <article class="rich-block-card ${idx === 0 && fo.groups.length % 2 === 1 ? 'full-span' : ''}">
+                  <h4><span>🍴</span><span>${escapeHTML(g.heading)}</span></h4>
+                  ${g.paragraphs.map(t => `<p>${escapeHTML(t)}</p>`).join('')}
+                </article>`).join('')}</div>`
+            : `<p class="panel-lead">Bu məkan və aid olduğu region üçün Wikipedia-da ayrıca kulinariya bölməsi tapılmadı.</p>`;
+
+          panel.innerHTML = `
+            <div class="panel-header-row">
+              <h3 class="panel-title">🍽️ Yerli mətbəx ${fo.groups.length ? (isEn ? '<span class="lang-badge">İngilis mənbə (EN)</span>' : '<span class="lang-badge az">AZ</span>') : ''}</h3>
+            </div>
+            ${noteHTML}
+            ${body}
+            ${renderSourceBar(`${fo.sourceTitle || p.title} (Wikipedia ${fo.lang.toUpperCase()})`, fo.sourceUrl || p.sourceUrl, isEn && fo.groups.length > 0)}
+          `;
+        }
       }
 
-      document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); searchDestination(document.getElementById('searchInput').value); });
+      function renderGallery() {
+        const container = document.getElementById('galleryContainer');
+        const heading = document.getElementById('galleryHeading');
+        const sub = document.getElementById('gallerySubheading');
+        const p = state.currentPlace;
+        if (!container || !p) return;
+
+        const items = state.galleryMode === 'unsplash' ? p.unsplashGallery : p.wikiSights;
+        if (state.galleryMode === 'unsplash') {
+          heading.textContent = 'HD Foto qalereya (Unsplash)';
+          sub.textContent = `${p.title} üzrə Unsplash-dan seçilmiş yüksək keyfiyyətli fotolar (təsvirlər İngilis dilindədir).`;
+        } else {
+          heading.textContent = 'Görməli yerlər qalereyası';
+          sub.textContent = `${p.title} və ətrafındakı real abidələr, muzeylər və məkanlar.`;
+        }
+
+        if (!items.length) {
+          container.innerHTML = `<div class="state-card"><p>Bu məkan üçün əlavə qalereya şəkli tapılmadı.</p></div>`;
+          return;
+        }
+
+        container.innerHTML = `<div class="gallery-grid">${items.map((s, idx) => {
+          const canSavePlace = state.galleryMode === 'sights';
+          const favSaved = isFavorite(s.title);
+          const tripSaved = isInTrip(s.title);
+          return `
+            <article class="sight-card">
+              <div class="sight-img-wrap">
+                <img src="${escapeHTML(s.url)}" alt="${escapeHTML(s.title)}" loading="lazy" />
+                ${canSavePlace ? `
+                  <div class="sight-card-actions">
+                    <button type="button" class="mini-icon-btn ${favSaved ? 'saved' : ''}" data-sight-fav="${escapeHTML(s.title)}" data-sight-idx="${idx}" title="Seçilmişlərə əlavə et" aria-pressed="${favSaved}">${favSaved ? '♥' : '♡'}</button>
+                    <button type="button" class="mini-icon-btn ${tripSaved ? 'saved' : ''}" data-sight-trip="${escapeHTML(s.title)}" data-sight-idx="${idx}" title="Səyahətimə əlavə et" aria-pressed="${tripSaved}">${tripSaved ? '✓' : '+'}</button>
+                  </div>` : ''}
+              </div>
+              <div class="sight-body">
+                <div class="sight-title-row">
+                  <h4 class="sight-title">${escapeHTML(s.title)}</h4>
+                  ${s.lang === 'en' ? '<span class="lang-badge" style="font-size:0.68rem; flex-shrink:0;">EN</span>' : ''}
+                </div>
+                <p class="sight-desc">${escapeHTML(s.desc)}</p>
+                <div class="sight-footer">
+                  <span>Foto: ${s.authorUrl ? `<a href="${escapeHTML(s.authorUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHTML(s.author)}</a>` : escapeHTML(s.author)}</span>
+                  ${s.sourceUrl ? `<a href="${escapeHTML(s.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);font-weight:600;">${escapeHTML(s.sourceLabel)} ↗</a>` : ''}
+                </div>
+              </div>
+            </article>`;
+        }).join('')}</div>`;
+
+        container.querySelectorAll('[data-sight-fav]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sight = items[Number(btn.dataset.sightIdx)];
+            if (sight) toggleFavorite(sight.title, sight.url, sight.desc);
+          });
+        });
+        container.querySelectorAll('[data-sight-trip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sight = items[Number(btn.dataset.sightIdx)];
+            if (sight) toggleTrip(sight.title, sight.url, sight.desc);
+          });
+        });
+      }
+
+      // Bindings
+      document.getElementById('searchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        searchDestination(document.getElementById('searchInput').value);
+      });
       document.querySelectorAll('.suggestion-chip').forEach(c => c.addEventListener('click', () => searchDestination(c.dataset.query)));
-      document.getElementById('clearResultsBtn').addEventListener('click', () => { document.getElementById('resultsSection').classList.remove('visible'); state.currentPlace = null; });
-      document.querySelectorAll('.dest-card').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('.dest-fav-btn')) searchDestination(c.dataset.city); }));
-      document.querySelectorAll('[data-fav-city]').forEach(btn => btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const card = btn.closest('.dest-card');
-        toggleFavorite(btn.dataset.favCity, card.querySelector('img')?.src || '', card.querySelector('.dest-desc')?.textContent || '');
-      }));
-      document.getElementById('randomExploreBtn').addEventListener('click', () => searchDestination(RANDOM_CITIES[Math.floor(Math.random() * RANDOM_CITIES.length)]));
+      document.getElementById('clearResultsBtn').addEventListener('click', () => {
+        if (state.activeController) state.activeController.abort();
+        document.getElementById('resultsSection').classList.remove('visible');
+        state.currentPlace = null;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
 
-      // Mobile menu
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('open'));
-      document.querySelectorAll('[data-mobile-close]').forEach(a => a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open')));
+      document.querySelectorAll('.dest-card').forEach(card => {
+        const trigger = () => searchDestination(card.dataset.city);
+        card.addEventListener('click', e => { if (!e.target.closest('.dest-fav-btn')) trigger(); });
+        card.addEventListener('keydown', e => {
+          if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.dest-fav-btn')) { e.preventDefault(); trigger(); }
+        });
+      });
+      document.querySelectorAll('[data-fav-city]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const card = btn.closest('.dest-card');
+          toggleFavorite(btn.dataset.favCity, card.querySelector('img')?.src || '', card.querySelector('.dest-desc')?.textContent || '');
+        });
+      });
 
-      // Modals
-      document.getElementById('openFavoritesBtn').addEventListener('click', () => { renderFavoritesModal(); openModal('favoritesModal'); });
-      document.getElementById('mobileFavoritesBtn').addEventListener('click', () => { renderFavoritesModal(); openModal('favoritesModal'); });
-      document.getElementById('footerFavLink').addEventListener('click', () => { renderFavoritesModal(); openModal('favoritesModal'); });
-      document.getElementById('navTripLink').addEventListener('click', e => { e.preventDefault(); renderTripModal(); openModal('tripModal'); });
-      document.getElementById('mobileTripLink').addEventListener('click', e => { e.preventDefault(); renderTripModal(); openModal('tripModal'); });
-      document.getElementById('planTripBtn').addEventListener('click', () => { renderTripModal(); openModal('tripModal'); });
-      document.getElementById('footerTripLink').addEventListener('click', () => { renderTripModal(); openModal('tripModal'); });
-      document.getElementById('cardMyTrip').addEventListener('click', () => { renderTripModal(); openModal('tripModal'); });
-      document.getElementById('openAuthBtn').addEventListener('click', () => { renderAuthModal(); openModal('authModal'); });
-      document.getElementById('mobileAuthBtn').addEventListener('click', () => { renderAuthModal(); openModal('authModal'); });
-      document.getElementById('footerAuthLink').addEventListener('click', () => { renderAuthModal(); openModal('authModal'); });
+      document.getElementById('randomExploreBtn').addEventListener('click', () => {
+        const pool = RANDOM_CITIES.filter(c => normalizeKey(c) !== normalizeKey(state.currentPlace?.title || ''));
+        searchDestination(pool[Math.floor(Math.random() * pool.length)] || RANDOM_CITIES[0]);
+      });
 
-      // Feature cards info modals
-      document.getElementById('cardGems').addEventListener('click', () => {
+      const openFavs = () => { closeMobileNav(); renderFavoritesModal(); openModal('favoritesModal'); };
+      const openTrip = () => { closeMobileNav(); renderTripModal(); openModal('tripModal'); };
+      const openAuth = () => { closeMobileNav(); renderAuthModal(); openModal('authModal'); };
+
+      document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+      document.getElementById('mobileSettingsBtn').addEventListener('click', openSettings);
+      document.getElementById('footerSettingsLink').addEventListener('click', openSettings);
+
+      document.getElementById('openFavoritesBtn').addEventListener('click', openFavs);
+      document.getElementById('mobileFavoritesBtn').addEventListener('click', openFavs);
+      document.getElementById('footerFavLink').addEventListener('click', openFavs);
+
+      document.getElementById('navTripLink').addEventListener('click', e => { e.preventDefault(); openTrip(); });
+      document.getElementById('mobileTripLink').addEventListener('click', e => { e.preventDefault(); openTrip(); });
+      document.getElementById('planTripBtn').addEventListener('click', openTrip);
+      document.getElementById('footerTripLink').addEventListener('click', openTrip);
+
+      document.getElementById('openAuthBtn').addEventListener('click', openAuth);
+      document.getElementById('mobileAuthBtn').addEventListener('click', openAuth);
+      document.getElementById('footerAuthLink').addEventListener('click', openAuth);
+
+      function bindCardAction(id, handler) {
+        const el = document.getElementById(id);
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+        });
+      }
+      const openGemsModal = () => {
         openInfoModal('Gizli incilər', `
           <p style="margin-bottom:14px;">Daha az bilinən, amma çox maraqlı şəhərləri bir kliklə kəşf et:</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1047,29 +3337,57 @@
             <button type="button" class="btn btn-soft" data-modal-city="Kotor">Kotor</button>
             <button type="button" class="btn btn-soft" data-modal-city="Chefchaouen">Şəfşəvən</button>
             <button type="button" class="btn btn-soft" data-modal-city="Xiva">Xiva</button>
+            <button type="button" class="btn btn-soft" data-modal-city="Hoi An">Hoi An</button>
+            <button type="button" class="btn btn-soft" data-modal-city="Sintra">Sintra</button>
           </div>
         `);
-        document.querySelectorAll('[data-modal-city]').forEach(b => b.addEventListener('click', () => { closeModal('infoModal'); searchDestination(b.dataset.modalCity); }));
-      });
-      document.getElementById('cardCulture').addEventListener('click', () => {
+        document.querySelectorAll('[data-modal-city]').forEach(b => {
+          b.addEventListener('click', () => { closeModal('infoModal'); searchDestination(b.dataset.modalCity); });
+        });
+      };
+      const openCultureModal = () => {
         openInfoModal('Mədəniyyət və həyat', `
-          <p>Hər axtarış zamanı <strong>Tarix</strong>, <strong>Mədəniyyət</strong>, <strong>Maraqlı faktlar</strong> və <strong>Yerli mətbəx</strong> bölmələri real Wikipedia mənbələrindən toplanır.</p>
-          <p style="margin-top:10px; color:var(--navy-muted);">Azərbaycan Wikipedia-da məqalə və ya bölmə tapılmadıqda, İngilis Wikipedia mənbəsindən istifadə olunur və aydın etiketlənir.</p>
+          <p>Hər axtarışda <strong>Tarix</strong>, <strong>Mədəniyyət</strong>, <strong>Maraqlı faktlar</strong> və <strong>Yerli mətbəx</strong> bölmələri Wikipedia-nın bütün alt-başlıqları və lazım olduqda xüsusi alt-məqalələri üzrə yığılır.</p>
+          <p style="margin-top:10px; color:var(--navy-muted);">Məzmun İngilis Wikipedia-dan gəldikdə altda bir kliklə Azərbaycan dilinə tərcümə linki göstərilir.</p>
+        `);
+      };
+
+      bindCardAction('cardGems', openGemsModal);
+      bindCardAction('cardCulture', openCultureModal);
+      bindCardAction('cardMyTrip', openTrip);
+
+      document.getElementById('footerGemsLink').addEventListener('click', openGemsModal);
+      document.getElementById('footerCultureLink').addEventListener('click', openCultureModal);
+      document.getElementById('footerAboutLink').addEventListener('click', () => {
+        openInfoModal('Haqqımızda', `
+          <p><strong>SecretCity</strong> — şəhərləri tələsmədən, real mənbələrə əsaslanaraq kəşf etmək üçün yaradılmış platformadır.</p>
+          <p style="margin-top:10px; color:var(--navy-muted);">Bütün seçilmişlər, səyahət planları və istəsəniz daxil etdiyiniz Unsplash açarı yalnız sizin brauzerinizin yaddaşında (localStorage) saxlanılır.</p>
+        `);
+      });
+      document.getElementById('footerSourcesLink').addEventListener('click', () => {
+        openInfoModal('Məlumat mənbələri', `
+          <p style="margin-bottom:10px;">Göstərilən bütün mətnlər, statistik rəqəmlər, koordinatlar və şəkillər rəsmi açıq mənbələrdən canlı yüklənir:</p>
+          <ul style="padding-left:20px; color:var(--navy-muted); display:grid; gap:6px;">
+            <li>Azərbaycan Wikipedia API (az.wikipedia.org)</li>
+            <li>İngilis Wikipedia API (en.wikipedia.org)</li>
+            <li>Wikidata API (ölkə, əhali, sahə, hündürlük, yaranma ili, ləqəb)</li>
+            <li>Wikimedia Commons (görməli yerlər qalereyası)</li>
+            <li>Unsplash API (isteğe bağlı HD fotolar — API Ayarlarından əlavə edilir)</li>
+          </ul>
         `);
       });
 
       document.getElementById('addTripForm').addEventListener('submit', e => {
         e.preventDefault();
-        const val = document.getElementById('customTripInput').value.trim();
-        if (!val) return;
-        if (!isInTrip(val)) {
-          toggleTrip(val, '', 'Əl ilə əlavə edilmiş məkan');
-        } else {
-          showToast(`"${val}" artıq siyahıdadır`);
-        }
-        document.getElementById('customTripInput').value = '';
+        const input = document.getElementById('customTripInput');
+        const val = input.value.trim();
+        if (!val) { showToast('Məkan adını yazın.'); return; }
+        if (isInTrip(val)) showToast(`"${val}" artıq Səyahətim siyahısındadır`);
+        else toggleTrip(val, '', 'Əl ilə əlavə edilmiş məkan');
+        input.value = '';
         renderTripModal();
       });
+
       document.querySelectorAll('[data-footer-city]').forEach(a => a.addEventListener('click', () => searchDestination(a.dataset.footerCity)));
 
       updateUIState();
