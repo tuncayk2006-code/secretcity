@@ -1229,20 +1229,9 @@
       </div>
       <div class="demo-note">Unsplash <strong>Access Key</strong> yalnız sizin brauzerinizdə (localStorage) saxlanılır. Açar olmadan da sayt Wikipedia / Wikimedia Commons fotoları ilə tam işləyir.</div>
       <div id="keyStatusBox" class="status-box" role="status"></div>
-      <form id="settingsForm">
-        <div class="form-group">
-          <label class="form-label" for="unsplashKeyInput">Unsplash Access Key (Secret Key lazım deyil)</label>
-          <div class="input-with-btn">
-            <input class="form-input" id="unsplashKeyInput" type="password" placeholder="Access Key kodunu bura yapışdır..." autocomplete="off" />
-            <button type="button" class="btn btn-outline btn-sm" id="toggleKeyVisBtn" aria-label="Açarı göstər və ya gizlət">Göstər</button>
-          </div>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">Yadda saxla</button>
-          <button type="button" class="btn btn-soft" id="testKeyBtn">Açarı yoxla</button>
-          <button type="button" class="btn btn-danger-soft" id="clearKeyBtn">Sil</button>
-        </div>
-      </form>
+      <div class="demo-note">
+  Unsplash fotoları artıq server tərəfdən (Vercel) avtomatik və təhlükəsiz şəkildə qoşulur. Heç bir açar daxil etməyə ehtiyac yoxdur.
+</div>
     </div>
   </div>
 
