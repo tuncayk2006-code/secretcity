@@ -3325,5 +3325,59 @@
       updateUIState();
     })();
   </script>
+<script>
+// Axtarış nəticələrindəki ingilis mətnləri Azərbaycan dilinə tərcümə edir
+(() => {
+  const root = document.getElementById('resultsContent');
+  const cache = new Map();
+  const done = new WeakSet();
+  let timer;
+
+  const isEnglish = (t) => !/[əƏ]/.test(t) && (t.match(/[A-Za-z]{2,}/g) || []).length >= 3;
+  const apply = (node, az) => {
+    node.nodeValue = az;
+    done.add(node);
+    const card = node.parentElement && node.parentElement.parentElement;
+    const badge = card && card.querySelector('.lang-badge:not(.az):not(.neutral)');
+    if (badge && badge.textContent.trim() === 'EN') badge.textContent = 'AZ (avto)';
+  };
+
+  async function run() {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const pending = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const text = node.nodeValue.trim();
+      if (done.has(node) || !isEnglish(text)) continue;
+      if (cache.has(text)) apply(node, cache.get(text));
+      else { done.add(node); pending.push({ node, text }); }
+    }
+    for (let i = 0; i < pending.length; i += 15) {
+      const batch = pending.slice(i, i + 15);
+      try {
+        const res = await fetch('/api/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ texts: batch.map((b) => b.text) })
+        });
+        if (!res.ok) throw new Error(res.status);
+        const { translations } = await res.json();
+        batch.forEach((b, j) => {
+          if (!translations[j]) return;
+          cache.set(b.text, translations[j]);
+          apply(b.node, translations[j]);
+        });
+      } catch (err) {
+        console.warn('Tərcümə alınmadı', err);
+      }
+    }
+  }
+
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(run, 200);
+  }).observe(root, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
