@@ -1224,11 +1224,9 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title" id="settingsModalTitle">API Ayarları (Unsplash)</h3>
+        <h3 class="modal-title" id="settingsModalTitle">Unsplash fotoları</h3>
         <button class="modal-close" type="button" data-close-modal="settingsModal" aria-label="Bağla">✕</button>
       </div>
-      <div class="demo-note">Unsplash <strong>Access Key</strong> yalnız sizin brauzerinizdə (localStorage) saxlanılır. Açar olmadan da sayt Wikipedia / Wikimedia Commons fotoları ilə tam işləyir.</div>
-      <div id="keyStatusBox" class="status-box" role="status"></div>
       <div class="demo-note">
   Unsplash fotoları artıq server tərəfdən (Vercel) avtomatik və təhlükəsiz şəkildə qoşulur. Heç bir açar daxil etməyə ehtiyac yoxdur.
 </div>
@@ -1286,8 +1284,7 @@
       const STORAGE_KEYS = {
         favorites: 'secretcity_favorites_v1',
         trip: 'secretcity_trip_v1',
-        user: 'secretcity_demo_user_v1',
-        unsplashKey: 'secretcity_unsplash_key_v1'
+        user: 'secretcity_demo_user_v1'
       };
 
       const RANDOM_CITIES = [
@@ -1439,11 +1436,12 @@
         return (val && typeof val.name === 'string' && typeof val.email === 'string') ? val : null;
       }
 
+      safeRemoveStorage('secretcity_unsplash_key_v1');
+
       const state = {
         favorites: loadList(STORAGE_KEYS.favorites),
         trip: loadList(STORAGE_KEYS.trip),
         user: loadUser(),
-        unsplashKey: safeGetStorage(STORAGE_KEYS.unsplashKey) || '',
         currentPlace: null,
         activeTab: 'overview',
         galleryMode: 'sights',
@@ -1455,6 +1453,10 @@
       // Helpers
       function normalizeKey(str = '') {
         return String(str).trim().toLocaleLowerCase('az').replace(/\s+/g, ' ');
+      }
+      // Az lowercasing maps "I" to "ı"; English headings need the plain form too
+      function headingForms(str) {
+        return [normalizeKey(str), String(str).trim().replace(/İ/g, 'i').toLowerCase().replace(/\s+/g, ' ')];
       }
       function escapeHTML(str = '') {
         return String(str)
@@ -1804,51 +1806,10 @@
       }
 
       // Settings modal
-    function setKeyStatus() {}
-function openSettings() {
-  closeMobileNav();
-  openModal('settingsModal');
-}
-      document.getElementById('toggleKeyVisBtn').addEventListener('click', () => {
-        const input = document.getElementById('unsplashKeyInput');
-        const hidden = input.type === 'password';
-        input.type = hidden ? 'text' : 'password';
-        document.getElementById('toggleKeyVisBtn').textContent = hidden ? 'Gizlət' : 'Göstər';
-      });
-      document.getElementById('settingsForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const key = document.getElementById('unsplashKeyInput').value.trim();
-        state.unsplashKey = key;
-        if (key) {
-          safeSetStorage(STORAGE_KEYS.unsplashKey, key);
-          setKeyStatus('ok', 'Unsplash API açarı yadda saxlanıldı.');
-          showToast('Unsplash API açarı yadda saxlanıldı!');
-        } else {
-          safeRemoveStorage(STORAGE_KEYS.unsplashKey);
-          setKeyStatus('', '');
-          showToast('Unsplash API açarı silindi');
-        }
-      });
-      document.getElementById('testKeyBtn').addEventListener('click', async () => {
-        const key = document.getElementById('unsplashKeyInput').value.trim();
-        if (!key) { setKeyStatus('warn', 'Əvvəlcə Access Key daxil edin.'); return; }
-        const btn = document.getElementById('testKeyBtn');
-        btn.disabled = true;
-        setKeyStatus('warn', 'Yoxlanılır…');
-        const result = await fetchUnsplashPhotos('Baku', key, 1);
-        btn.disabled = false;
-        if (result.error === 'invalid_key') setKeyStatus('err', 'Açar yanlışdır (401). Access Key (Secret Key deyil!) yapışdırdığınıza əmin olun.');
-        else if (result.error === 'rate_limited') setKeyStatus('warn', 'Saatlıq sorğu limiti dolub (403). Bir az sonra yenidən yoxlayın.');
-        else if (result.error) setKeyStatus('err', 'Bağlantı xətası: Unsplash serverinə qoşulmaq mümkün olmadı.');
-        else setKeyStatus('ok', 'Əla! Unsplash açarı aktivdir və işləyir.');
-      });
-      document.getElementById('clearKeyBtn').addEventListener('click', () => {
-        state.unsplashKey = '';
-        safeRemoveStorage(STORAGE_KEYS.unsplashKey);
-        document.getElementById('unsplashKeyInput').value = '';
-        setKeyStatus('', '');
-        showToast('Unsplash API açarı silindi');
-      });
+      function openSettings() {
+        closeMobileNav();
+        openModal('settingsModal');
+      }
 
       // Fetch helper with timeout + abort
       async function fetchJSON(url, { headers = {}, timeout = 14000, signal = null } = {}) {
@@ -2003,7 +1964,7 @@ function openSettings() {
               const label = countryAz || countryEn;
               if (label) kpis.push({ label: 'Ölkə', value: label });
             } catch (err) {
-              if (err.name === 'AbortError') throw err;
+              if (signal?.aborted) throw err;
             }
           }
 
@@ -2081,7 +2042,7 @@ function openSettings() {
 
           return { kpis, countryAz, countryEn, nicknames, motto };
         } catch (err) {
-          if (err.name === 'AbortError') throw err;
+          if (signal?.aborted) throw err;
           return empty;
         }
       }
@@ -2102,14 +2063,13 @@ function openSettings() {
           if (match) {
             const level = match[1].length;
             const heading = stripWikiNoise(match[2]);
-            const headingLow = normalizeKey(heading);
 
             if (ignoreLevel && level <= ignoreLevel) ignoreLevel = 0;
             if (ignoreLevel) continue;
 
             if (current.paragraphs.length) nodes.push(current);
 
-            if (IGNORED_HEADINGS.some(h => headingLow === h || headingLow.startsWith(h + ' ') || headingLow.endsWith(' ' + h))) {
+            if (headingForms(heading).some(low => IGNORED_HEADINGS.some(h => low === h || low.startsWith(h + ' ') || low.endsWith(' ' + h)))) {
               ignoreLevel = level;
               current = { heading: '__ignored__', level, parentHeading: '', paragraphs: [] };
               continue;
@@ -2137,9 +2097,9 @@ function openSettings() {
 
       function nodeMatchesRule(node, rule) {
         if (!node || node.heading === '__intro__') return false;
-        const hLow = normalizeKey(node.heading);
-        if (rule.exclude && rule.exclude.some(ex => hLow.includes(ex))) return false;
-        return rule.include.some(inc => hLow.includes(inc));
+        const forms = headingForms(node.heading);
+        if (rule.exclude && rule.exclude.some(ex => forms.some(f => f.includes(ex)))) return false;
+        return rule.include.some(inc => forms.some(f => f.includes(inc)));
       }
 
       function collectSectionGroups(nodes, rule, { maxGroups = 6, maxParasPerGroup = 3, maxTotalChars = 3600 } = {}) {
@@ -2438,7 +2398,7 @@ function openSettings() {
       }
 
       // Unsplash API
-      async function fetchUnsplashPhotos(searchTerm, _unusedKey = null, perPage = 7, signal = null) {
+      async function fetchUnsplashPhotos(searchTerm, perPage = 7, signal = null) {
   try {
     const url = `/api/unsplash?query=${encodeURIComponent(searchTerm)}&per_page=${perPage}`;
     const data = await fetchJSON(url, { signal });
@@ -2459,7 +2419,7 @@ function openSettings() {
       .filter(p => p.url);
     return { photos, error: null };
   } catch (err) {
-    if (err.name === 'AbortError') throw err;
+    if (signal?.aborted) throw err;
     if (err.status === 401) return { photos: [], error: 'invalid_key' };
     if (err.status === 403) return { photos: [], error: 'rate_limited' };
     return { photos: [], error: 'network' };
@@ -2556,7 +2516,7 @@ function openSettings() {
               : (azTitle ? fetchWikiPageFull('az', azTitle, null, signal) : Promise.resolve({ extract: '', qid: null })),
             primaryLang === 'en' ? Promise.resolve(primarySummary) : (enTitle ? wikiSummary('en', enTitle, signal) : Promise.resolve(null)),
             fetchWikidataFacts(qid, signal),
-            fetchUnsplashPhotos(enTitle || primaryFull.title, state.unsplashKey, 7, signal)
+            fetchUnsplashPhotos(enTitle || primaryFull.title, 7, signal)
           ]);
           if (reqId !== state.searchRequestId) return;
 
@@ -2572,9 +2532,7 @@ function openSettings() {
           const coords = primarySummary.coordinates || enSummary?.coordinates || null;
           const isCountry = isCountryArticle(primarySummary) || isCountryArticle(enSummary);
 
-          if (state.unsplashKey && unsplashResult.error === 'invalid_key') {
-            showToast('Unsplash açarı yanlışdır (401) — Wikimedia fotoları göstərilir.');
-          } else if (state.unsplashKey && unsplashResult.error === 'rate_limited') {
+          if (unsplashResult.error === 'rate_limited') {
             showToast('Unsplash saatlıq limiti dolub — Wikimedia fotoları göstərilir.');
           }
 
@@ -3248,6 +3206,7 @@ function openSettings() {
       });
       document.querySelectorAll('.suggestion-chip').forEach(c => c.addEventListener('click', () => searchDestination(c.dataset.query)));
       document.getElementById('clearResultsBtn').addEventListener('click', () => {
+        state.searchRequestId++;
         if (state.activeController) state.activeController.abort();
         document.getElementById('resultsSection').classList.remove('visible');
         state.currentPlace = null;
@@ -3334,7 +3293,7 @@ function openSettings() {
       document.getElementById('footerAboutLink').addEventListener('click', () => {
         openInfoModal('Haqqımızda', `
           <p><strong>SecretCity</strong> — şəhərləri tələsmədən, real mənbələrə əsaslanaraq kəşf etmək üçün yaradılmış platformadır.</p>
-          <p style="margin-top:10px; color:var(--navy-muted);">Bütün seçilmişlər, səyahət planları və istəsəniz daxil etdiyiniz Unsplash açarı yalnız sizin brauzerinizin yaddaşında (localStorage) saxlanılır.</p>
+          <p style="margin-top:10px; color:var(--navy-muted);">Bütün seçilmişlər və səyahət planları yalnız sizin brauzerinizin yaddaşında (localStorage) saxlanılır.</p>
         `);
       });
       document.getElementById('footerSourcesLink').addEventListener('click', () => {
@@ -3345,7 +3304,7 @@ function openSettings() {
             <li>İngilis Wikipedia API (en.wikipedia.org)</li>
             <li>Wikidata API (ölkə, əhali, sahə, hündürlük, yaranma ili, ləqəb)</li>
             <li>Wikimedia Commons (görməli yerlər qalereyası)</li>
-            <li>Unsplash API (isteğe bağlı HD fotolar — API Ayarlarından əlavə edilir)</li>
+            <li>Unsplash API (HD fotolar — server tərəfdən qoşulur)</li>
           </ul>
         `);
       });
