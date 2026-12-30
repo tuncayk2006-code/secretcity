@@ -994,6 +994,7 @@
       .closing-banner { padding: 48px 20px; }
     }
   </style>
+<style>#openSettingsBtn,#mobileSettingsBtn,#openAuthBtn,#mobileAuthBtn,li:has(>#footerAuthLink),li:has(>#footerSettingsLink){display:none!important}</style>
 </head>
 <body>
   <header class="site-header">
@@ -1205,7 +1206,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Hesab və mənbələr</h4>
+          <h4>Mənbələr</h4>
           <ul>
             <li><a id="footerAuthLink">Daxil ol (Demo)</a></li>
             <li><a id="footerSettingsLink">API Ayarları</a></li>
@@ -1386,7 +1387,7 @@
           label: 'Xüsusi simvol',
           icon: '✨',
           az: ['ləqəb', 'məşhurdur', 'simvolu', 'tanınır', 'beşiyi', 'ürəyi', 'paytaxtı kimi', 'qitənin', 'fərqlənir'],
-          en: ['known as', 'nicknamed', 'nickname', 'symbol of', 'famous for', 'renowned for', 'birthplace of', 'home to', 'global city', 'capital of', 'heart of', 'hub for', 'iconic']
+          en: ['nicknamed', 'nickname', 'symbol of', 'famous for', 'renowned for', 'birthplace of', 'home to', 'global city', 'capital of', 'heart of', 'hub for', 'iconic']
         },
         geography: {
           label: 'Qeyri-adi coğrafiya',
@@ -2199,6 +2200,9 @@
                 if (/^(the average|average|temperatures? in|in the \d{4} census|according to the \d{4}|coordinates|see also)/i.test(s)) continue;
                 if (/^(orta temperatur|siyahıyaalma|koordinatlar|həmçinin bax)/i.test(s)) continue;
 
+                if (/^[a-zəğıöşüç]/.test(s)) continue;
+                if (/^(among|additionally|also|however|this|these|it|its|they|he|she|there|as a result|moreover|furthermore|bundan əlavə|həmçinin|lakin|bu|onun|burada)\s/i.test(s)) continue;
+
                 const low = normalizeKey(s);
                 const sig = low.slice(0, 72);
                 if (usedSigs.has(sig)) continue;
@@ -2215,7 +2219,8 @@
                   if (hLow.includes('etymolog') || hLow.includes('etimolog') || hLow.includes('adının')) {
                     if (catKey === 'etymology') score += 4;
                   }
-                  if (score > bestScore && score >= 3) {
+                  const matched = words.some(w => low.includes(w)) || (catKey === 'etymology' && /etymolog|etimolog|adının/.test(hLow));
+                  if (matched && score > bestScore && score >= 3) {
                     bestScore = score;
                     bestCat = catKey;
                   }
@@ -3334,8 +3339,24 @@
   let timer;
 
   const isEnglish = (t) => !/[əƏ]/.test(t) && (t.match(/[A-Za-z]{2,}/g) || []).length >= 3;
+  const pairs = [];
+  let original = false;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'btn btn-outline';
+  toggle.style.margin = '0 0 12px';
+  toggle.style.display = 'none';
+  toggle.textContent = 'Orijinal mətni göstər (yoxlamaq üçün)';
+  root.before(toggle);
+  toggle.onclick = () => {
+    original = !original;
+    pairs.forEach((p) => { p.node.nodeValue = original ? p.en : p.az; });
+    toggle.textContent = original ? 'Tərcüməni göstər' : 'Orijinal mətni göstər (yoxlamaq üçün)';
+  };
   const apply = (node, az) => {
-    node.nodeValue = az;
+    pairs.push({ node, en: node.nodeValue, az });
+    node.nodeValue = original ? node.nodeValue : az;
+    toggle.style.display = '';
     done.add(node);
     const card = node.parentElement && node.parentElement.parentElement;
     const badge = card && card.querySelector('.lang-badge:not(.az):not(.neutral)');
@@ -3365,6 +3386,9 @@
         batch.forEach((b, j) => {
           if (!translations[j]) return;
           cache.set(b.text, translations[j]);
+          root.querySelectorAll('.lang-badge').forEach((el) => {
+            if (/İngilis (mənbə|Wikipedia)/.test(el.textContent)) el.textContent = 'Avtomatik tərcümə';
+          });
           apply(b.node, translations[j]);
         });
       } catch (err) {
@@ -3377,6 +3401,103 @@
     clearTimeout(timer);
     timer = setTimeout(run, 200);
   }).observe(root, { childList: true, subtree: true });
+})();
+</script>
+<script>
+document.querySelectorAll('footer a:not([href])').forEach((a) => {
+  a.tabIndex = 0;
+  a.setAttribute('role', 'button');
+  a.addEventListener('keydown', (e) => { if (e.key === 'Enter') a.click(); });
+});
+</script>
+<script>
+(() => {
+  const DATA = [
+    ['Yaponiya','Tokio,Kioto,Osaka,Nara'], ['İtaliya','Roma,Venesiya,Florensiya,Neapol'],
+    ['Türkiyə','İstanbul,Ankara,İzmir,Antalya'], ['Fransa','Paris,Lion,Marsel,Nitsa'],
+    ['İspaniya','Madrid,Barselona,Sevilya,Valensiya'], ['Polşa','Varşava,Krakov,Qdansk,Vrotslav'],
+    ['Rusiya','Moskva,Sankt-Peterburq,Kazan,Soçi'], ['Özbəkistan','Daşkənd,Səmərqənd,Buxara,Xivə'],
+    ['Almaniya','Berlin,Münhen,Hamburq,Köln'], ['Misir','Qahirə,İsgəndəriyyə,Luksor,Asuan'],
+    ['Gürcüstan','Tbilisi,Batumi,Kutaisi,Msxeta'], ['Azərbaycan','Bakı,Gəncə,Şəki,Şuşa']
+  ].map(([country, c]) => ({ country, cities: c.split(',') }));
+  const ALL = DATA.flatMap((d) => d.cities);
+  const KEY = 'secretcity_score_v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+  let seen = load();
+  const now = new Date();
+  const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+  const today = DATA[day % DATA.length];
+  const search = (city) => {
+    document.getElementById('searchInput').value = city;
+    document.getElementById('searchForm').requestSubmit();
+  };
+
+  const sec = document.createElement('section');
+  sec.className = 'section';
+  sec.innerHTML = `<div class="container">
+    <h2 class="section-title">Günün ölkəsi: ${today.country}</h2>
+    <p class="section-subtitle" id="scoreLine"></p>
+    <div id="dayCities" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px"></div>
+    <h3>🔔 Xatırlatmalar</h3>
+    <p class="section-subtitle">09:00–21:00 arası, 7 günlük. Faylı təqviminizə əlavə edin.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+      <select id="remEvery" class="form-input" style="width:auto">
+        <option value="1">Hər 1 saatdan</option><option value="2" selected>Hər 2 saatdan</option>
+        <option value="3">Hər 3 saatdan</option><option value="4">Hər 4 saatdan</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="remBtn">Təqvimə əlavə et</button>
+    </div></div>`;
+  document.getElementById('destinations').before(sec);
+
+  function render() {
+    document.getElementById('scoreLine').textContent =
+      `Xalınız: ${seen.length * 10} • Bu gün: ${today.cities.filter((c) => seen.includes(c)).length}/${today.cities.length} şəhər`;
+    const box = document.getElementById('dayCities');
+    box.textContent = '';
+    today.cities.forEach((city) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-soft';
+      b.textContent = (seen.includes(city) ? '✓ ' : '') + city;
+      b.onclick = () => {
+        if (!seen.includes(city)) { seen.push(city); save(seen); render(); }
+        search(city);
+      };
+      box.append(b);
+    });
+  }
+  render();
+
+  document.getElementById('remBtn').onclick = () => {
+    const every = Number(document.getElementById('remEvery').value);
+    const p = (n) => String(n).padStart(2, '0');
+    const stamp = (d) => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SecretCity//AZ'];
+    let n = 0;
+    for (let i = 0; i < 7; i++) {
+      for (let h = 9; h <= 21; h += every) {
+        const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h);
+        if (t <= now) continue;
+        const city = ALL[(day + n++) % ALL.length];
+        const url = `${location.origin}/?city=${encodeURIComponent(city)}`;
+        lines.push('BEGIN:VEVENT', `UID:${stamp(t)}@secretcity`, `DTSTAMP:${stamp(now)}`,
+          `DTSTART:${stamp(t)}`, 'DURATION:PT5M', `SUMMARY:${city} şəhəri haqqında məlumat öyrən`,
+          `URL:${url}`, `DESCRIPTION:${url}`,
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:SecretCity', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
+      }
+    }
+    lines.push('END:VCALENDAR');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'secretcity.ics';
+    document.body.append(a);
+    a.click();
+    a.remove();
+  };
+
+  const wanted = new URLSearchParams(location.search).get('city');
+  if (wanted) search(wanted);
 })();
 </script>
 </body>
