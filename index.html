@@ -1804,23 +1804,11 @@
       }
 
       // Settings modal
-      function setKeyStatus(type, msg) {
-        const box = document.getElementById('keyStatusBox');
-        box.className = 'status-box' + (type ? ' ' + type : '');
-        box.textContent = msg || '';
-      }
-      function openSettings() {
-        closeMobileNav();
-        const input = document.getElementById('unsplashKeyInput');
-        input.value = state.unsplashKey;
-        input.type = 'password';
-        document.getElementById('toggleKeyVisBtn').textContent = 'Göstər';
-        setKeyStatus(
-          state.unsplashKey ? 'ok' : '',
-          state.unsplashKey ? 'Açar saxlanılıb. İstəsəniz "Açarı yoxla" ilə statusu test edin.' : ''
-        );
-        openModal('settingsModal');
-      }
+    function setKeyStatus() {}
+function openSettings() {
+  closeMobileNav();
+  openModal('settingsModal');
+}
       document.getElementById('toggleKeyVisBtn').addEventListener('click', () => {
         const input = document.getElementById('unsplashKeyInput');
         const hidden = input.type === 'password';
