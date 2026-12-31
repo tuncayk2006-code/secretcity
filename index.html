@@ -995,6 +995,7 @@
     }
   </style>
 <style>#openSettingsBtn,#mobileSettingsBtn,#openAuthBtn,#mobileAuthBtn,li:has(>#footerAuthLink),li:has(>#footerSettingsLink){display:none!important}</style>
+<link rel="manifest" href="/manifest.json">
 </head>
 <body>
   <header class="site-header">
@@ -3412,78 +3413,139 @@ document.querySelectorAll('footer a:not([href])').forEach((a) => {
 </script>
 <script>
 (() => {
+  // [ölkə, nümunə şəhərlər, yoxlanılmış rəsmi şəhər sayı (yoxdursa 0), qeyd]
   const DATA = [
-    ['Yaponiya','Tokio,Kioto,Osaka,Nara'], ['İtaliya','Roma,Venesiya,Florensiya,Neapol'],
-    ['Türkiyə','İstanbul,Ankara,İzmir,Antalya'], ['Fransa','Paris,Lion,Marsel,Nitsa'],
-    ['İspaniya','Madrid,Barselona,Sevilya,Valensiya'], ['Polşa','Varşava,Krakov,Qdansk,Vrotslav'],
-    ['Rusiya','Moskva,Sankt-Peterburq,Kazan,Soçi'], ['Özbəkistan','Daşkənd,Səmərqənd,Buxara,Xivə'],
-    ['Almaniya','Berlin,Münhen,Hamburq,Köln'], ['Misir','Qahirə,İsgəndəriyyə,Luksor,Asuan'],
-    ['Gürcüstan','Tbilisi,Batumi,Kutaisi,Msxeta'], ['Azərbaycan','Bakı,Gəncə,Şəki,Şuşa']
-  ].map(([country, c]) => ({ country, cities: c.split(',') }));
-  const ALL = DATA.flatMap((d) => d.cities);
-  const KEY = 'secretcity_score_v1';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
-  let seen = load();
-  const now = new Date();
-  const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
-  const today = DATA[day % DATA.length];
-  const search = (city) => {
-    document.getElementById('searchInput').value = city;
-    document.getElementById('searchForm').requestSubmit();
-  };
+    ['Almaniya','Berlin,Münhen,Hamburq,Köln',2057,'2025-ci ilin yanvarına'],
+    ['Azərbaycan','Bakı,Gəncə,Şəki,Şuşa',79,'Dövlət Statistika Komitəsi, 2026'],
+    ['Polşa','Varşava,Krakov,Qdansk,Vrotslav',new Date().getFullYear() >= 2027 ? 1038 : 1026,'WBJ, 2026'],
+    ['Yaponiya','Tokio,Kioto,Osaka,Nara',792,'2018-ci il məlumatı'],
+    ['Fransa','Paris,Lion,Marsel,Nitsa'], ['Gürcüstan','Tbilisi,Batumi,Kutaisi,Msxeta'],
+    ['İspaniya','Madrid,Barselona,Sevilya,Valensiya'], ['İtaliya','Roma,Venesiya,Florensiya,Neapol'],
+    ['Misir','Qahirə,İsgəndəriyyə,Luksor,Asuan'], ['Özbəkistan','Daşkənd,Səmərqənd,Buxara,Xivə'],
+    ['Rusiya','Moskva,Sankt-Peterburq,Kazan,Soçi'], ['Türkiyə','İstanbul,Ankara,İzmir,Antalya']
+  ].map(([name, c, count, note]) => ({ name, cities: c.split(','), count, note }));
+  const KEY = 'secretcity_notify_v1';
+  let state = { country: 'Azərbaycan', every: 2, on: false, next: 0, i: 0 };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+  const current = () => DATA.find((d) => d.name === state.country) || { name: state.country, cities: [state.country], extra: true };
+  const names = new Intl.DisplayNames(['az'], { type: 'region' });
+  const WORLD = ('AD AE AF AG AL AM AO AR AT AU BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DJ DK DM DO DZ EC EE ER ET FI FJ FM GA GB GD GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS JM JO KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PS PT PW PY QA RO RS RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TT TV TW TZ UA UG US UY VA VC VE VN VU WS XK YE ZA ZM ZW').split(' ').map((c) => names.of(c));
+  const fold = (t) => t.toLocaleLowerCase('az').replace(/ə/g, 'e').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   const sec = document.createElement('section');
   sec.className = 'section';
   sec.innerHTML = `<div class="container">
-    <h2 class="section-title">Günün ölkəsi: ${today.country}</h2>
-    <p class="section-subtitle" id="scoreLine"></p>
-    <div id="dayCities" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px"></div>
-    <h3>🔔 Xatırlatmalar</h3>
-    <p class="section-subtitle">09:00–21:00 arası, 7 günlük. Faylı təqviminizə əlavə edin.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-      <select id="remEvery" class="form-input" style="width:auto">
-        <option value="1">Hər 1 saatdan</option><option value="2" selected>Hər 2 saatdan</option>
-        <option value="3">Hər 3 saatdan</option><option value="4">Hər 4 saatdan</option>
-      </select>
-      <button type="button" class="btn btn-primary" id="remBtn">Təqvimə əlavə et</button>
-    </div></div>`;
+    <h2 class="section-title">🔔 Xatırlatmalar</h2>
+    <p class="section-subtitle">Ölkə və vaxt aralığı seçin, sizə o ölkənin şəhərlərini xatırladaq (09:00–21:00).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <select id="remCountry" class="form-input" style="width:auto" aria-label="Ölkə">${DATA.map((d) =>
+        `<option value="${d.name}">${d.name}${d.count ? ' — ' + d.count + ' şəhər' : ''}</option>`).join('')}</select>
+      <select id="remEvery" class="form-input" style="width:auto" aria-label="Aralıq">${[1,2,3,4,5,6].map((h) =>
+        `<option value="${h}">Hər ${h} saatdan bir</option>`).join('')}</select>
+    </div>
+    <input id="remSearch" class="form-input" type="search" placeholder="Başqa ölkə axtar…" aria-label="Başqa ölkə axtar" autocomplete="off" style="margin-top:8px;max-width:360px">
+    <div id="remResults" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+    <p class="section-subtitle" id="remInfo" style="margin:12px 0"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" class="btn btn-primary" id="remToggle"></button>
+      <button type="button" class="btn btn-soft" id="remCal">Təqvimə əlavə et</button>
+    </div>
+    <p class="section-subtitle" id="remStatus" role="status" style="margin-top:10px"></p></div>`;
   document.getElementById('destinations').before(sec);
+  const $ = (id) => document.getElementById(id);
 
-  function render() {
-    document.getElementById('scoreLine').textContent =
-      `Xalınız: ${seen.length * 10} • Bu gün: ${today.cities.filter((c) => seen.includes(c)).length}/${today.cities.length} şəhər`;
-    const box = document.getElementById('dayCities');
+  function render(msg) {
+    const d = current();
+    const sel = $('remCountry');
+    sel.querySelector('[data-extra]')?.remove();
+    if (d.extra) { const o = new Option(d.name, d.name); o.dataset.extra = '1'; sel.add(o); }
+    sel.value = d.name;
+    $('remEvery').value = state.every;
+    $('remInfo').textContent = d.count
+      ? `${d.name}: ${d.count} şəhər (${d.note}).`
+      : `${d.name}: rəsmi şəhər sayı hələ yoxlanılmayıb.`;
+    $('remToggle').textContent = state.on ? 'Bildirişləri dayandır' : 'Bildirişləri aç';
+    $('remStatus').textContent = msg || (state.on ? 'Aktivdir. Bildirişlər sayt açıq olanda gəlir.' : '');
+  }
+
+  // 09:00–21:00 xaricinə düşən vaxt növbəti səhər 09:00-a keçir
+  function after(from, hours) {
+    const t = new Date(from + hours * 3600000);
+    const m = t.getHours() * 60 + t.getMinutes();
+    if (m < 540) t.setHours(9, 0, 0, 0);
+    else if (m > 1260) { t.setDate(t.getDate() + 1); t.setHours(9, 0, 0, 0); }
+    return t.getTime();
+  }
+
+  async function notify() {
+    const d = current();
+    const city = d.cities[state.i++ % d.cities.length];
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification('SecretCity', {
+      body: `${d.extra ? city : `${city} (${d.name})`} haqqında yeni nəsə öyrənin`,
+      data: { url: `/?city=${encodeURIComponent(city)}` }
+    });
+  }
+
+  async function tick() {
+    if (!state.on || Date.now() < state.next || Notification.permission !== 'granted') return;
+    const h = new Date().getHours();
+    state.next = after(Date.now(), state.every);
+    save();
+    if (h >= 9 && h <= 21) await notify();
+  }
+
+  $('remCountry').onchange = (e) => { state.country = e.target.value; state.i = 0; save(); render(); };
+  $('remSearch').oninput = (e) => {
+    const q = fold(e.target.value.trim());
+    const box = $('remResults');
     box.textContent = '';
-    today.cities.forEach((city) => {
+    if (!q) return;
+    const found = WORLD.filter((n) => fold(n).includes(q)).slice(0, 6);
+    if (!found.length) box.textContent = 'Ölkə tapılmadı.';
+    found.forEach((n) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn btn-soft';
-      b.textContent = (seen.includes(city) ? '✓ ' : '') + city;
+      b.textContent = n;
       b.onclick = () => {
-        if (!seen.includes(city)) { seen.push(city); save(seen); render(); }
-        search(city);
+        state.country = n; state.i = 0; save(); render();
+        e.target.value = ''; box.textContent = '';
       };
       box.append(b);
     });
-  }
-  render();
-
-  document.getElementById('remBtn').onclick = () => {
-    const every = Number(document.getElementById('remEvery').value);
+  };
+  $('remEvery').onchange = (e) => {
+    state.every = Number(e.target.value);
+    state.next = after(Date.now(), state.every);
+    save(); render();
+  };
+  $('remToggle').onclick = async () => {
+    if (state.on) { state.on = false; save(); return render(); }
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+      return render('iPhone-da: Paylaş → "Ana ekrana əlavə et", sonra saytı həmin ikondan açın.');
+    }
+    if (await Notification.requestPermission() !== 'granted') return render('Bildiriş icazəsi verilməyib.');
+    state.on = true;
+    state.next = after(Date.now(), state.every);
+    save(); render();
+    await notify();
+  };
+  $('remCal').onclick = () => {
     const p = (n) => String(n).padStart(2, '0');
     const stamp = (d) => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+    const now = new Date(), d = current();
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SecretCity//AZ'];
     let n = 0;
     for (let i = 0; i < 7; i++) {
-      for (let h = 9; h <= 21; h += every) {
+      for (let h = 9; h <= 21; h += state.every) {
         const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h);
         if (t <= now) continue;
-        const city = ALL[(day + n++) % ALL.length];
+        const city = d.cities[n++ % d.cities.length];
         const url = `${location.origin}/?city=${encodeURIComponent(city)}`;
         lines.push('BEGIN:VEVENT', `UID:${stamp(t)}@secretcity`, `DTSTAMP:${stamp(now)}`,
-          `DTSTART:${stamp(t)}`, 'DURATION:PT5M', `SUMMARY:${city} şəhəri haqqında məlumat öyrən`,
-          `URL:${url}`, `DESCRIPTION:${url}`,
+          `DTSTART:${stamp(t)}`, 'DURATION:PT5M', `SUMMARY:${city}${d.extra ? '' : ' şəhəri'} haqqında məlumat öyrən`, `URL:${url}`,
           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:SecretCity', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
       }
     }
@@ -3496,8 +3558,18 @@ document.querySelectorAll('footer a:not([href])').forEach((a) => {
     a.remove();
   };
 
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  render();
+  if ('Notification' in window) {
+    setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  }
+
   const wanted = new URLSearchParams(location.search).get('city');
-  if (wanted) search(wanted);
+  if (wanted) {
+    document.getElementById('searchInput').value = wanted;
+    document.getElementById('searchForm').requestSubmit();
+  }
 })();
 </script>
 </body>
