@@ -3502,7 +3502,9 @@ document.querySelectorAll('footer a:not([href])').forEach((a) => {
     const box = $('remResults');
     box.textContent = '';
     if (!q) return;
-    const found = WORLD.filter((n) => fold(n).includes(q)).slice(0, 6);
+    const ALIAS = { 'Birləşmiş Krallıq': 'İngiltərə Böyük Britaniya UK', 'Amerika Birləşmiş Ştatları': 'ABŞ USA' };
+    const all = [...new Set([...DATA.map((d) => d.name), ...WORLD])];
+    const found = all.filter((n) => fold(`${n} ${ALIAS[n] || ''}`).includes(q)).slice(0, 6);
     if (!found.length) box.textContent = 'Ölkə tapılmadı.';
     found.forEach((n) => {
       const b = document.createElement('button');
